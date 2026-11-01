@@ -2,6 +2,7 @@
 
 import { _t } from "@web/core/l10n/translation";
 import { Component, useState } from "@odoo/owl";
+import { useService } from "@web/core/utils/hooks";
 
 /**
  * Component to display LLM tool messages with expandable sections
@@ -13,6 +14,7 @@ export class LLMToolMessage extends Component {
   };
 
   setup() {
+    this.action = useService("action");
     this.state = useState({
       showArgs: false,
       showResult: false,
@@ -95,6 +97,31 @@ export class LLMToolMessage extends Component {
       return "fa-spinner fa-spin text-info";
     }
     return "fa-clock text-muted";
+  }
+
+  /**
+   * Get the Odoo action attached to the tool result, if any
+   */
+  get odooAction() {
+    if (this.isError) return null;
+    const result = this.toolData.result;
+    if (result && typeof result === "object" && result.__odoo_action__) {
+      return result.__odoo_action__;
+    }
+    return null;
+  }
+
+  /**
+   * Execute the action attached to the tool result (opens record or list)
+   */
+  async onClickToolAction() {
+    const action = this.odooAction;
+    if (!action) return;
+    try {
+      await this.action.doAction(action);
+    } catch (e) {
+      console.error("[LLM] Failed to execute tool action:", e);
+    }
   }
 
   /**

@@ -202,6 +202,7 @@ class LLMStorePgVector(models.Model):
         offset=0,
         query_operator="<=>",
         min_similarity=0.5,
+        **kwargs,
     ):
         """
         Search for similar vectors in the collection

@@ -20,6 +20,7 @@ export class LLMThreadHeader extends Component {
     this.mailStore = useState(useService("mail.store"));
     this.orm = useService("orm");
     this.notification = useService("notification");
+    this.user = useService("user");
 
     // Local state
     this.state = useState({
@@ -31,6 +32,13 @@ export class LLMThreadHeader extends Component {
 
     // Refs
     this.nameInputRef = useRef("nameInput");
+  }
+
+  /**
+   * Whether the current user has LLM Manager rights
+   */
+  get isLLMManager() {
+    return this.user.hasGroup("llm.group_llm_manager");
   }
 
   /**

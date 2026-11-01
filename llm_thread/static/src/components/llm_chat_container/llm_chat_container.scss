@@ -28,6 +28,32 @@
           color: rgba(255, 255, 255, 0.7) !important;
         }
       }
+
+      .o-llm-thread-action-btn {
+        opacity: 0;
+        transition: opacity 0.15s ease;
+        background: transparent;
+      }
+
+      &:hover .o-llm-thread-action-btn {
+        opacity: 0.6;
+      }
+
+      .o-llm-thread-action-btn:hover {
+        opacity: 1;
+      }
+
+      .o-llm-thread-delete-btn:hover {
+        color: $danger;
+      }
+
+      .o-llm-thread-archive-btn:hover {
+        color: $secondary;
+      }
+
+      .o-llm-thread-unarchive-btn:hover {
+        color: $success;
+      }
     }
 
     // Mobile: Slide-in modal pattern (from 16.0)
@@ -170,6 +196,31 @@
   // Mobile: Smaller font size
   @media (max-width: 767px) {
     font-size: 0.875rem;
+  }
+}
+
+// Table formatting for AI-generated content
+.o-mail-Message-body table {
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  width: auto;
+  max-width: 100%;
+
+  th,
+  td {
+    border: 1px solid $border-color;
+    padding: 0.25rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: $gray-100;
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) td {
+    background-color: $gray-100;
   }
 }
 

@@ -47,11 +47,6 @@ class LLMAssistantActionMixin(models.AbstractModel):
         if not assistant_code:
             assistant_code = self.env.context.get("assistant_code")
 
-        if not assistant_code:
-            raise UserError(
-                "No assistant code provided. Please specify assistant_code parameter or context."
-            )
-
         _logger.info(
             "=== Opening AI assistant '%s' for %s ID: %s (force_new=%s) ===",
             assistant_code,
@@ -63,8 +58,9 @@ class LLMAssistantActionMixin(models.AbstractModel):
         # Find existing thread or create new one
         thread = self._find_or_create_llm_thread(force_new=force_new_thread)
 
-        # Find and set assistant
-        self._set_assistant_on_thread(thread, assistant_code)
+        # Find and set assistant if a code was provided
+        if assistant_code:
+            self._set_assistant_on_thread(thread, assistant_code)
 
         _logger.info(
             "=== AI assistant ready. Thread ID: %s, Assistant: %s ===",
@@ -98,7 +94,9 @@ class LLMAssistantActionMixin(models.AbstractModel):
         if not force_new:
             _logger.info("Step 1: Looking for existing thread...")
             thread = self.env["llm.thread"].search(
-                [("model", "=", self._name), ("res_id", "=", self.id)], limit=1
+                [("model", "=", self._name), ("res_id", "=", self.id)],
+                limit=1,
+                order="id desc",
             )
 
             if thread:
@@ -187,18 +185,13 @@ class LLMAssistantActionMixin(models.AbstractModel):
 
         if assistant:
             _logger.info("Found assistant: %s (ID: %s)", assistant.name, assistant.id)
-            if not thread.assistant_id:
-                _logger.info(
-                    "Setting assistant on thread (with tools, provider, model)..."
-                )
-                thread.set_assistant(assistant.id)
-                _logger.info(
-                    "Assistant set successfully. Tools: %s",
-                    thread.tool_ids.mapped("name"),
-                )
-            else:
-                _logger.info(
-                    "Thread already has assistant: %s", thread.assistant_id.name
-                )
+            _logger.info(
+                "Setting assistant on thread (with tools, provider, model)..."
+            )
+            thread.set_assistant(assistant.id)
+            _logger.info(
+                "Assistant set successfully. Tools: %s",
+                thread.tool_ids.mapped("name"),
+            )
         else:
             _logger.warning("Assistant with code '%s' not found!", assistant_code)

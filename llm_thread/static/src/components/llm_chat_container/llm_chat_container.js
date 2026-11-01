@@ -5,6 +5,8 @@ import { Component, useRef, useState } from "@odoo/owl";
 import { Composer } from "@mail/core/common/composer";
 import { LLMThreadHeader } from "../llm_thread_header/llm_thread_header";
 import { Thread } from "@mail/core/common/thread";
+import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
+import { sprintf } from "@web/core/utils/strings";
 import { useService } from "@web/core/utils/hooks";
 
 /**
@@ -24,6 +26,10 @@ export class LLMChatContainer extends Component {
     this.mailStore = useState(useService("mail.store"));
     this.action = useService("action");
     this.ui = useState(useService("ui")); // Wrap with useState to make it reactive
+    this.orm = useService("orm");
+    this.dialog = useService("dialog");
+    this.notification = useService("notification");
+    this.user = useService("user");
 
     // Reference to the scrollable thread container for proper jump-to-present behavior
     this.threadScrollableRef = useRef("threadScrollable");
@@ -36,9 +42,18 @@ export class LLMChatContainer extends Component {
       ),
       // Mobile: slide-in modal visibility
       isMobileSidebarVisible: false,
+      // Whether the sidebar is showing archived threads instead of active ones
+      showArchived: false,
     });
 
     // No need for local thread tracking - use mail.store.discuss.thread
+  }
+
+  /**
+   * Whether the current user has LLM Manager rights (can delete threads)
+   */
+  get isLLMManager() {
+    return this.user.hasGroup("llm.group_llm_manager");
   }
 
   /**
@@ -88,14 +103,20 @@ export class LLMChatContainer extends Component {
    * Get filtered thread list based on context
    * - In chatter mode (recordModel + recordId provided): show only threads for current record
    * - In standalone mode: show all user's threads
+   * - Archived view (state.showArchived): show only archived (active=false) threads
    * @returns {Array} Filtered thread list
    */
   get filteredThreadList() {
     const allThreads = this.llmStore.llmThreadList;
 
+    // Only show active threads, or only archived ones when in archived view
+    const activeFiltered = allThreads.filter((thread) =>
+      this.state.showArchived ? thread.active === false : thread.active !== false
+    );
+
     // If in chatter mode (record context provided), filter by record
     if (this.props.recordModel && this.props.recordId) {
-      return allThreads.filter(
+      return activeFiltered.filter(
         (thread) =>
           thread.res_model === this.props.recordModel &&
           thread.res_id === this.props.recordId
@@ -103,7 +124,7 @@ export class LLMChatContainer extends Component {
     }
 
     // Standalone mode - show all threads
-    return allThreads;
+    return activeFiltered;
   }
 
   /**
@@ -188,6 +209,116 @@ export class LLMChatContainer extends Component {
    */
   onBackdropClick() {
     this.closeMobileSidebar();
+  }
+
+  /**
+   * Reload the thread list from the server (init_messaging)
+   */
+  async reloadThreads() {
+    await this.mailStore.fetchData({ init_messaging: {} });
+  }
+
+  /**
+   * Toggle between active and archived conversations view
+   */
+  async toggleShowArchived() {
+    this.state.showArchived = !this.state.showArchived;
+    await this.reloadThreads();
+  }
+
+  /**
+   * Set the active flag on a thread, then reload the list.
+   * Clears the active thread if it is being moved out of the current view.
+   * @param {Number} threadId - ID of the thread to update
+   * @param {Boolean} active - New value for the active flag
+   */
+  async setThreadActive(threadId, active) {
+    await this.orm.write("llm.thread", [threadId], { active: active });
+    const willBeVisible =
+      (this.state.showArchived && !active) || (!this.state.showArchived && active);
+    const isCurrent = this.activeThread && this.activeThread.id === threadId;
+    if (isCurrent && !willBeVisible) {
+      if (this.llmStore.isStreamingThread(threadId)) {
+        this.llmStore.stopStreaming(threadId);
+      }
+      this.mailStore.discuss.update({ thread: null });
+    }
+    await this.reloadThreads();
+  }
+
+  /**
+   * Archive a thread (sets active=false)
+   * @param {Object} thread - Thread record from the list
+   */
+  async archiveThread(thread) {
+    try {
+      await this.setThreadActive(thread.id, false);
+      this.notification.add(_t("Conversation archived"), { type: "success" });
+    } catch (error) {
+      console.error("Error archiving thread:", error);
+      this.notification.add(_t("Failed to archive conversation"), {
+        type: "danger",
+      });
+    }
+  }
+
+  /**
+   * Unarchive a thread (sets active=true)
+   * @param {Object} thread - Thread record from the list
+   */
+  async unarchiveThread(thread) {
+    try {
+      await this.setThreadActive(thread.id, true);
+      this.notification.add(_t("Conversation restored"), { type: "success" });
+    } catch (error) {
+      console.error("Error unarchiving thread:", error);
+      this.notification.add(_t("Failed to restore conversation"), {
+        type: "danger",
+      });
+    }
+  }
+
+  /**
+   * Delete a thread permanently (LLM managers only), with confirmation
+   * @param {Object} thread - Thread record from the list
+   */
+  async deleteThread(thread) {
+    const confirmed = await new Promise((resolve) => {
+      this.dialog.add(
+        ConfirmationDialog,
+        {
+          title: _t("Delete Conversation"),
+          body: sprintf(
+            _t('Delete "%s"? This cannot be undone.'),
+            thread.name
+          ),
+          confirm: () => resolve(true),
+          cancel: () => resolve(false),
+        },
+        { onClose: () => resolve(false) }
+      );
+    });
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      await this.orm.call("llm.thread", "unlink", [[thread.id]]);
+      this.notification.add(_t("Conversation deleted"), { type: "success" });
+      if (this.activeThread && this.activeThread.id === thread.id) {
+        if (this.llmStore.isStreamingThread(thread.id)) {
+          this.llmStore.stopStreaming(thread.id);
+        }
+        this.mailStore.discuss.update({ thread: null });
+      }
+      await this.reloadThreads();
+    } catch (error) {
+      console.error("Error deleting thread:", error);
+      this.notification.add(_t("Failed to delete conversation"), {
+        type: "danger",
+      });
+    }
   }
 
   /**

@@ -4,6 +4,7 @@ anthropic
 chromadb-client
 emoji
 fal_client
+google-genai
 jinja2
 jsonref
 jsonschema
@@ -23,3 +24,4 @@ pyyaml
 qdrant-client
 replicate
 requests
+rjsmin

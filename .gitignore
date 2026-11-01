@@ -79,3 +79,4 @@ llm_thread/gptree_output.txt
 **/.gptree_config
 **/gptree_output.txt
 odoo-docs-maintenance-swarm.yml
+*.jsonc

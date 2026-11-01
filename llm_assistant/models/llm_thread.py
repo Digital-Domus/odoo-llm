@@ -24,6 +24,45 @@ class LLMThread(models.Model):
         help="Prompt to use for workflow",
     )
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        for record in records:
+            if not record.assistant_id:
+                record._set_default_assistant_if_available()
+        return records
+
+    def _set_default_assistant_if_available(self):
+        """
+        Find and set a default assistant on this thread if one exists.
+        Searches for an is_default assistant matching the thread's model first,
+        then falls back to a generic is_default assistant (empty res_model).
+        Does nothing if no default assistant is found.
+        """
+        self.ensure_one()
+
+        assistant = self.env["llm.assistant"].search(
+            [
+                ("is_default", "=", True),
+                ("res_model", "=", self.model),
+            ],
+            limit=1,
+        )
+
+        if not assistant:
+            assistant = self.env["llm.assistant"].search(
+                [
+                    ("is_default", "=", True),
+                    "|",
+                    ("res_model", "=", False),
+                    ("res_model", "=", ""),
+                ],
+                limit=1,
+            )
+
+        if assistant:
+            self.set_assistant(assistant.id)
+
     @api.onchange("assistant_id")
     def _onchange_assistant_id(self):
         """Update provider, model and tools when assistant changes"""
@@ -228,9 +267,8 @@ class LLMThread(models.Model):
 
         # Get last message if not provided
         if not last_message:
-            try:
-                last_message = self.get_latest_llm_message()
-            except UserError:
+            last_message = self.get_latest_llm_message(raise_exception=False)
+            if not last_message:
                 # No DB messages found - check if prepended messages have a user message
                 prepend_msgs = self.get_prepend_messages()
                 user_msg = next(
@@ -254,7 +292,7 @@ class LLMThread(models.Model):
                     )
                 else:
                     # No user message in prepended messages either
-                    raise
+                    return
 
         # Continue generation loop
         while self._should_continue(last_message):
@@ -264,6 +302,8 @@ class LLMThread(models.Model):
                 else:
                     # Generate assistant response
                     last_message = yield from self._generate_assistant_response()
+                    if not last_message:
+                        break
             elif last_message.llm_role == "assistant" and last_message.has_tool_calls():
                 # Execute ALL tool calls from assistant message
                 tool_calls = last_message.get_tool_calls()
@@ -307,12 +347,20 @@ class LLMThread(models.Model):
             if use_streaming:
                 # Handle streaming response - process tool calls directly from stream
                 stream_response = self.sudo().model_id.chat(**chat_kwargs)
+                # Check if the provider returned an error dict instead of a stream
+                if isinstance(stream_response, dict) and stream_response.get("error"):
+                    yield {"type": "error", "error": stream_response["error"]}
+                    return None
                 assistant_message = yield from self._handle_streaming_response(
                     stream_response,
                 )
             else:
                 # Handle non-streaming response
                 response = self.sudo().model_id.chat(**chat_kwargs)
+                # Check if the provider returned an error dict instead of a response
+                if isinstance(response, dict) and response.get("error"):
+                    yield {"type": "error", "error": response["error"]}
+                    return None
                 assistant_message = yield from self._handle_non_streaming_response(
                     response,
                 )
@@ -378,14 +426,18 @@ class LLMThread(models.Model):
             order="create_date ASC, write_date ASC, id ASC",
         )
 
-    def get_latest_llm_message(self):
+    def get_latest_llm_message(self, raise_exception=True):
         """Get the most recent LLM message for flow control.
+
+        Args:
+            raise_exception (bool): If True, raise UserError when no messages
+                exist; otherwise return an empty recordset.
 
         Returns:
             mail.message: The latest LLM message
 
         Raises:
-            UserError: If no LLM messages exist
+            UserError: If no LLM messages exist and raise_exception is True
         """
         self.ensure_one()
 
@@ -402,7 +454,9 @@ class LLMThread(models.Model):
         )
 
         if not result:
-            raise UserError("No LLM messages found in this thread.")
+            if raise_exception:
+                raise UserError("No LLM messages found in this thread.")
+            return self.env["mail.message"]
 
         return result[0]
 
@@ -427,6 +481,11 @@ class LLMThread(models.Model):
         message = None
         accumulated_content = ""
         collected_tool_calls = []
+        author_id = (
+            self.assistant_id.partner_id.id
+            if self.assistant_id and self.assistant_id.partner_id
+            else False
+        )
 
         for chunk in stream_response:
             # Initialize message on first content
@@ -434,7 +493,7 @@ class LLMThread(models.Model):
                 message = self.message_post(
                     body="Thinking...",
                     llm_role="assistant",
-                    author_id=False,
+                    author_id=author_id,
                 )
                 yield {"type": "message_create", "message": message.to_store_format()}
 
@@ -466,7 +525,7 @@ class LLMThread(models.Model):
                     body="",  # Empty body for tool-only responses
                     body_json=body_json,
                     llm_role="assistant",
-                    author_id=False,
+                    author_id=author_id,
                 )
                 # Commit to ensure message is saved before tool execution
                 self.env.cr.commit()
@@ -493,6 +552,12 @@ class LLMThread(models.Model):
         if not content and not tool_calls:
             content = "No response from model"
 
+        author_id = (
+            self.assistant_id.partner_id.id
+            if self.assistant_id and self.assistant_id.partner_id
+            else False
+        )
+
         # Prepare body_json with tool calls if present
         body_json = {"tool_calls": tool_calls} if tool_calls else None
 
@@ -501,7 +566,7 @@ class LLMThread(models.Model):
             body=self._process_llm_body(content) if content else "",
             body_json=body_json,
             llm_role="assistant",
-            author_id=False,
+            author_id=author_id,
         )
 
         yield {
@@ -523,11 +588,17 @@ class LLMThread(models.Model):
         Returns:
             mail.message: The tool message with execution result
         """
+        author_id = (
+            self.assistant_id.partner_id.id
+            if self.assistant_id and self.assistant_id.partner_id
+            else False
+        )
         try:
             # Create tool message using the post_tool_call method
             tool_msg = self.env["mail.message"].post_tool_call(
                 tool_call,
                 thread_model=self,
+                author_id=author_id,
             )
             yield {"type": "message_create", "message": tool_msg.to_store_format()}
 
@@ -544,6 +615,7 @@ class LLMThread(models.Model):
                     tool_call,
                     str(e),
                     thread_model=self,
+                    author_id=author_id,
                 )
                 yield {
                     "type": "message_create",

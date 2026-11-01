@@ -162,6 +162,13 @@ class LLMAssistant(models.Model):
         help="Format of the template (text, yaml, json)",
     )
 
+    partner_id = fields.Many2one(
+        "res.partner",
+        string="Avatar",
+        ondelete="set null",
+        help="Optional partner to use as author for AI messages. If set, the partner's name and avatar will be used in chat.",
+    )
+
     _sql_constraints = [
         ("unique_code", "UNIQUE(code)", "Assistant code must be unique."),
     ]

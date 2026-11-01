@@ -166,8 +166,8 @@
                     </t>
                 </Dropdown>
 
-                <!-- Tools Dropdown -->
-                <Dropdown t-if="availableTools.length > 0">
+                <!-- Tools Dropdown (LLM managers only) -->
+                <Dropdown t-if="isLLMManager and availableTools.length > 0">
                     <button
             class="btn btn-sm btn-outline-secondary dropdown-toggle"
           >

@@ -41,9 +41,15 @@
             t-if="filteredThreadList.length === 0"
             class="p-3 text-center text-muted"
           >
-                        <i class="fa fa-comments-o fa-2x mb-2" />
-                        <div>No conversations yet</div>
-                        <small>Start your first AI chat</small>
+                        <t t-if="state.showArchived">
+                            <i class="fa fa-archive fa-2x mb-2" />
+                            <div>No archived conversations</div>
+                        </t>
+                        <t t-else="">
+                            <i class="fa fa-comments-o fa-2x mb-2" />
+                            <div>No conversations yet</div>
+                            <small>Start your first AI chat</small>
+                        </t>
                     </div>
 
                     <!-- Thread Items -->
@@ -73,15 +79,59 @@
                     />
                                     </div>
                                 </div>
-                                <div class="ms-2 flex-shrink-0">
+                                <div class="ms-2 flex-shrink-0 d-flex align-items-center">
                                     <i
                     t-if="isStreamingThread(thread.id)"
-                    class="fa fa-circle-o-notch fa-spin text-primary"
+                    class="fa fa-circle-o-notch fa-spin text-primary me-1"
                   />
+                                    <!-- Archive: shown when listing active threads -->
+                                    <button
+                    t-if="!state.showArchived"
+                    class="o-llm-thread-action-btn o-llm-thread-archive-btn btn btn-sm py-0 px-1 text-muted border-0"
+                    title="Archive conversation"
+                    t-on-click.stop.prevent="() => this.archiveThread(thread)"
+                  >
+                                        <i class="fa fa-archive" />
+                                    </button>
+                                    <!-- Unarchive: shown when listing archived threads -->
+                                    <button
+                    t-if="state.showArchived"
+                    class="o-llm-thread-action-btn o-llm-thread-unarchive-btn btn btn-sm py-0 px-1 text-muted border-0"
+                    title="Restore conversation"
+                    t-on-click.stop.prevent="() => this.unarchiveThread(thread)"
+                  >
+                                        <i class="fa fa-undo" />
+                                    </button>
+                                    <!-- Delete: managers only -->
+                                    <button
+                    t-if="isLLMManager"
+                    class="o-llm-thread-action-btn o-llm-thread-delete-btn btn btn-sm py-0 px-1 text-muted border-0"
+                    title="Delete conversation"
+                    t-on-click.stop.prevent="() => this.deleteThread(thread)"
+                  >
+                                        <i class="fa fa-trash" />
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </t>
+                </div>
+
+                <!-- Toggle archived view -->
+                <div class="d-flex justify-content-center px-3 pb-2">
+                    <button
+            class="btn btn-link btn-sm w-100 text-muted text-decoration-none"
+            t-on-click="toggleShowArchived"
+          >
+                        <t t-if="state.showArchived">
+                            <i class="fa fa-arrow-left me-2" />
+                            <span>Back to conversations</span>
+                        </t>
+                        <t t-else="">
+                            <i class="fa fa-archive me-2" />
+                            <span>Show archived</span>
+                        </t>
+                    </button>
                 </div>
             </div>
 
@@ -142,9 +192,15 @@
             t-if="filteredThreadList.length === 0"
             class="p-3 text-center text-muted"
           >
-                        <i class="fa fa-comments-o fa-2x mb-2" />
-                        <div>No conversations yet</div>
-                        <small>Start your first AI chat</small>
+                        <t t-if="state.showArchived">
+                            <i class="fa fa-archive fa-2x mb-2" />
+                            <div>No archived conversations</div>
+                        </t>
+                        <t t-else="">
+                            <i class="fa fa-comments-o fa-2x mb-2" />
+                            <div>No conversations yet</div>
+                            <small>Start your first AI chat</small>
+                        </t>
                     </div>
 
                     <t
@@ -173,15 +229,62 @@
                     />
                                     </div>
                                 </div>
-                                <div class="ms-2 flex-shrink-0">
+                                <div class="ms-2 flex-shrink-0 d-flex align-items-center">
                                     <i
                     t-if="isStreamingThread(thread.id)"
-                    class="fa fa-circle-o-notch fa-spin text-primary"
+                    class="fa fa-circle-o-notch fa-spin text-primary me-1"
                   />
+                                    <!-- Archive: shown when listing active threads -->
+                                    <button
+                    t-if="!state.showArchived"
+                    class="o-llm-thread-action-btn o-llm-thread-archive-btn btn btn-sm py-0 px-1 text-muted border-0"
+                    title="Archive conversation"
+                    t-on-click.stop.prevent="() => this.archiveThread(thread)"
+                  >
+                                        <i class="fa fa-archive" />
+                                    </button>
+                                    <!-- Unarchive: shown when listing archived threads -->
+                                    <button
+                    t-if="state.showArchived"
+                    class="o-llm-thread-action-btn o-llm-thread-unarchive-btn btn btn-sm py-0 px-1 text-muted border-0"
+                    title="Restore conversation"
+                    t-on-click.stop.prevent="() => this.unarchiveThread(thread)"
+                  >
+                                        <i class="fa fa-undo" />
+                                    </button>
+                                    <!-- Delete: managers only -->
+                                    <button
+                    t-if="isLLMManager"
+                    class="o-llm-thread-action-btn o-llm-thread-delete-btn btn btn-sm py-0 px-1 text-muted border-0"
+                    title="Delete conversation"
+                    t-on-click.stop.prevent="() => this.deleteThread(thread)"
+                  >
+                                        <i class="fa fa-trash" />
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </t>
+                </div>
+
+                <!-- Toggle archived view (only when expanded) -->
+                <div
+          t-if="!state.isSidebarCollapsed"
+          class="d-flex justify-content-center px-3 pb-2"
+        >
+                    <button
+            class="btn btn-link btn-sm w-100 text-muted text-decoration-none"
+            t-on-click="toggleShowArchived"
+          >
+                        <t t-if="state.showArchived">
+                            <i class="fa fa-arrow-left me-2" />
+                            <span>Back to conversations</span>
+                        </t>
+                        <t t-else="">
+                            <i class="fa fa-archive me-2" />
+                            <span>Show archived</span>
+                        </t>
+                    </button>
                 </div>
             </div>
 

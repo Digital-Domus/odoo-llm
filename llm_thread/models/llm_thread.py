@@ -289,7 +289,10 @@ class LLMThread(models.Model):
         """
         if not body or isinstance(body, Markup):
             return body
-        return markdown2.markdown(emoji.demojize(body))
+        return markdown2.markdown(
+            emoji.emojize(emoji.demojize(body), language="alias"),
+            extras=["tables"],
+        )
 
     # ============================================================================
     # STREAMING MESSAGE CREATION
@@ -528,6 +531,10 @@ class LLMThread(models.Model):
         context = {
             **(base_context or {}),
             "thread_id": self.id,
+            "user": self.env.user,
+            "related_record": None,
+            "related_model": None,
+            "related_res_id": None,
         }
         # Guard clause: skip if model or res_id not set
         if not self.model or not self.res_id:
@@ -540,9 +547,10 @@ class LLMThread(models.Model):
                 context["related_model"] = self.model
                 context["related_res_id"] = self.res_id
             else:
-                context["related_record"] = None
-                context["related_model"] = None
-                context["related_res_id"] = None
+                _logger.warning(
+                    "Related record %s,%s not found", self.model, self.res_id
+                )
+        # pylint: disable=broad-except
         except Exception as e:
             _logger.warning(
                 "Error accessing related record %s,%s: %s",
@@ -658,6 +666,7 @@ class LLMThread(models.Model):
                 "name": thread.name,  # Essential for UI display
                 "write_date": thread.write_date,  # For sorting in thread list
                 "channel_type": "llm_chat",  # Custom type for LLM threads
+                "active": thread.active,  # Whether the thread is archived
             }
 
             # Related record fields (for linking threads to Odoo records)

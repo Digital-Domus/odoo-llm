@@ -19,6 +19,16 @@
         >
                     <t t-esc="status" />
                 </span>
+                <!-- Open Record / Open List button when action is present -->
+                <button
+          t-if="odooAction"
+          class="btn btn-sm btn-primary o_llm_tool_open_btn ms-2"
+          t-on-click="onClickToolAction"
+        >
+                    <i class="fa fa-external-link me-1" />
+                    <t t-if="odooAction.res_id">Open Record</t>
+                    <t t-else="">Open List</t>
+                </button>
             </div>
 
             <!-- Arguments Section -->
