@@ -16,6 +16,15 @@ class TestLLMToolSync(common.TransactionCase):
         super().setUp()
         self.LLMTool = self.env["llm.tool"]
 
+    def _set_registry(self, registry):
+        """Replace the in-memory tool registry without setattr on the model."""
+        self.LLMTool._tool_registry.clear()
+        self.LLMTool._tool_registry.update(registry)
+
+    def _set_xml_managed_keys(self, keys):
+        self.LLMTool._xml_managed_keys.clear()
+        self.LLMTool._xml_managed_keys.update(keys)
+
     def _create_tool(self, name, model="res.partner", method=None, **kw):
         """Helper: create a function tool in DB."""
         return self.LLMTool.create(
@@ -32,7 +41,7 @@ class TestLLMToolSync(common.TransactionCase):
     # -- _sync_tools_to_db (raw SQL) --
 
     def test_sync_creates_new_tool(self):
-        self.LLMTool._tool_registry = {
+        self._set_registry({
             ("res.partner", "new_method"): {
                 "name": "new_tool",
                 "implementation": "function",
@@ -41,8 +50,8 @@ class TestLLMToolSync(common.TransactionCase):
                 "description": "A new tool",
                 "active": True,
             }
-        }
-        self.LLMTool._xml_managed_keys = set()
+        })
+        self._set_xml_managed_keys(set())
 
         result = self.LLMTool._sync_tools_to_db()
 
@@ -54,7 +63,7 @@ class TestLLMToolSync(common.TransactionCase):
     def test_sync_updates_changed_tool(self):
         self._create_tool("upd_tool", method="upd_method", description="Old")
 
-        self.LLMTool._tool_registry = {
+        self._set_registry({
             ("res.partner", "upd_method"): {
                 "name": "upd_tool",
                 "implementation": "function",
@@ -63,8 +72,8 @@ class TestLLMToolSync(common.TransactionCase):
                 "description": "New",
                 "active": True,
             }
-        }
-        self.LLMTool._xml_managed_keys = set()
+        })
+        self._set_xml_managed_keys(set())
         self.LLMTool.invalidate_model()
 
         result = self.LLMTool._sync_tools_to_db()
@@ -76,7 +85,7 @@ class TestLLMToolSync(common.TransactionCase):
     def test_sync_noop_when_unchanged(self):
         self._create_tool("same_tool", method="same_method", description="Same")
 
-        self.LLMTool._tool_registry = {
+        self._set_registry({
             ("res.partner", "same_method"): {
                 "name": "same_tool",
                 "implementation": "function",
@@ -85,8 +94,8 @@ class TestLLMToolSync(common.TransactionCase):
                 "description": "Same",
                 "active": True,
             }
-        }
-        self.LLMTool._xml_managed_keys = set()
+        })
+        self._set_xml_managed_keys(set())
         self.LLMTool.invalidate_model()
 
         result = self.LLMTool._sync_tools_to_db()
@@ -97,8 +106,8 @@ class TestLLMToolSync(common.TransactionCase):
 
     def test_sync_deactivates_missing_tool(self):
         tool = self._create_tool("orphan", method="orphan_method")
-        self.LLMTool._tool_registry = {}
-        self.LLMTool._xml_managed_keys = set()
+        self._set_registry({})
+        self._set_xml_managed_keys(set())
         self.LLMTool.invalidate_model()
 
         result = self.LLMTool._sync_tools_to_db()
@@ -109,8 +118,8 @@ class TestLLMToolSync(common.TransactionCase):
 
     def test_sync_skips_xml_managed_deactivation(self):
         tool = self._create_tool("xml_tool", method="xml_method")
-        self.LLMTool._tool_registry = {}
-        self.LLMTool._xml_managed_keys = {("res.partner", "xml_method")}
+        self._set_registry({})
+        self._set_xml_managed_keys({("res.partner", "xml_method")})
         self.LLMTool.invalidate_model()
 
         result = self.LLMTool._sync_tools_to_db()
@@ -126,7 +135,7 @@ class TestLLMToolSync(common.TransactionCase):
             description="Manual",
             auto_update=False,
         )
-        self.LLMTool._tool_registry = {
+        self._set_registry({
             ("res.partner", "locked_method"): {
                 "name": "locked_tool",
                 "implementation": "function",
@@ -135,8 +144,8 @@ class TestLLMToolSync(common.TransactionCase):
                 "description": "Decorator says different",
                 "active": True,
             }
-        }
-        self.LLMTool._xml_managed_keys = set()
+        })
+        self._set_xml_managed_keys(set())
         self.LLMTool.invalidate_model()
 
         result = self.LLMTool._sync_tools_to_db()
@@ -148,13 +157,13 @@ class TestLLMToolSync(common.TransactionCase):
     # -- action_sync_tools (button) --
 
     def test_action_empty_registry(self):
-        self.LLMTool._tool_registry = {}
+        self._set_registry({})
         result = self.LLMTool.action_sync_tools()
         self.assertEqual(result["params"]["type"], "warning")
 
     def test_action_already_in_sync(self):
         self._create_tool("btn_tool", method="btn_method", description="OK")
-        self.LLMTool._tool_registry = {
+        self._set_registry({
             ("res.partner", "btn_method"): {
                 "name": "btn_tool",
                 "implementation": "function",
@@ -163,15 +172,15 @@ class TestLLMToolSync(common.TransactionCase):
                 "description": "OK",
                 "active": True,
             }
-        }
-        self.LLMTool._xml_managed_keys = set()
+        })
+        self._set_xml_managed_keys(set())
         self.LLMTool.invalidate_model()
 
         result = self.LLMTool.action_sync_tools()
         self.assertIn("Already in sync", result["params"]["title"])
 
     def test_action_reports_changes(self):
-        self.LLMTool._tool_registry = {
+        self._set_registry({
             ("res.partner", "action_new"): {
                 "name": "action_new_tool",
                 "implementation": "function",
@@ -180,8 +189,8 @@ class TestLLMToolSync(common.TransactionCase):
                 "description": "Via button",
                 "active": True,
             }
-        }
-        self.LLMTool._xml_managed_keys = set()
+        })
+        self._set_xml_managed_keys(set())
 
         result = self.LLMTool.action_sync_tools()
         self.assertEqual(result["params"]["type"], "success")

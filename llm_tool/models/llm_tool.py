@@ -191,7 +191,11 @@ class LLMTool(models.Model):
         method_func = self._get_implementation_method()
 
         # Use MCP SDK's func_metadata to generate proper schema
-        from mcp.server.fastmcp.utilities.func_metadata import func_metadata
+        # mcp 2.x renamed FastMCP to MCPServer and moved func_metadata
+        try:
+            from mcp.server.mcpserver.utilities.func_metadata import func_metadata
+        except ImportError:  # mcp < 2
+            from mcp.server.fastmcp.utilities.func_metadata import func_metadata
 
         func_meta = func_metadata(method_func)
 
@@ -342,9 +346,6 @@ class LLMTool(models.Model):
         cr.execute("SELECT pg_try_advisory_xact_lock(%s)", [lock_key])
         if not cr.fetchone()[0]:
             _logger.debug("Another worker is syncing tools, skipping")
-            return {"created": 0, "updated": 0, "deactivated": 0}
-
-        if not self._tool_registry:
             return {"created": 0, "updated": 0, "deactivated": 0}
 
         # Read existing function tools via raw SQL (bypasses ORM cache)
@@ -541,7 +542,8 @@ class LLMTool(models.Model):
         )
 
         # Return plain dict following 'Models Return Plain Data' pattern
-        return mcp_tool.model_dump(exclude_none=True)
+        # by_alias=True: MCP expects camelCase keys (inputSchema, readOnlyHint, ...)
+        return mcp_tool.model_dump(exclude_none=True, by_alias=True)
 
     @api.onchange("implementation")
     def _onchange_implementation(self):
