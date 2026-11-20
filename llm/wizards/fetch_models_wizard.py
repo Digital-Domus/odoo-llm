@@ -86,6 +86,16 @@ class FetchModelsWizard(models.TransientModel):
                 wizard.line_ids.filtered(lambda record: record.status == "modified")
             )
 
+    def action_select_all(self):
+        """Select all model lines"""
+        self.ensure_one()
+        self.line_ids.write({"selected": True})
+
+    def action_unselect_all(self):
+        """Unselect all model lines"""
+        self.ensure_one()
+        self.line_ids.write({"selected": False})
+
     def action_confirm(self):
         """Process selected models and create/update records"""
         self.ensure_one()

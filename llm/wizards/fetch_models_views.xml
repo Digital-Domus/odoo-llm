@@ -19,6 +19,22 @@
                         </group>
                     </group>
 
+                    <!-- Select/Unselect All Buttons -->
+                    <div class="mb-2">
+                        <button
+                name="action_select_all"
+                type="object"
+                string="Select All"
+                class="btn btn-sm btn-outline-primary me-1"
+              />
+                        <button
+                name="action_unselect_all"
+                type="object"
+                string="Unselect All"
+                class="btn btn-sm btn-outline-secondary"
+              />
+                    </div>
+
                     <!-- Models List -->
                     <field
             name="line_ids"
