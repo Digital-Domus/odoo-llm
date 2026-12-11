@@ -5,6 +5,7 @@ import { Component, useRef, useState } from "@odoo/owl";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { LLMRelatedRecord } from "../llm_related_record/llm_related_record";
+import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 
 /**
@@ -20,7 +21,7 @@ export class LLMThreadHeader extends Component {
     this.mailStore = useState(useService("mail.store"));
     this.orm = useService("orm");
     this.notification = useService("notification");
-    this.user = useService("user");
+    this.user = user;
 
     // Local state
     this.state = useState({

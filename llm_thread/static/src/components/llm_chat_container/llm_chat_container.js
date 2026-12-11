@@ -7,6 +7,7 @@ import { LLMThreadHeader } from "../llm_thread_header/llm_thread_header";
 import { Thread } from "@mail/core/common/thread";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { sprintf } from "@web/core/utils/strings";
+import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 
 /**
@@ -29,7 +30,7 @@ export class LLMChatContainer extends Component {
     this.orm = useService("orm");
     this.dialog = useService("dialog");
     this.notification = useService("notification");
-    this.user = useService("user");
+    this.user = user;
 
     // Reference to the scrollable thread container for proper jump-to-present behavior
     this.threadScrollableRef = useRef("threadScrollable");
