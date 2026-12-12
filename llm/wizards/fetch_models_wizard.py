@@ -90,11 +90,25 @@ class FetchModelsWizard(models.TransientModel):
         """Select all model lines"""
         self.ensure_one()
         self.line_ids.write({"selected": True})
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": self._name,
+            "res_id": self.id,
+            "view_mode": "form",
+            "target": "new",
+        }
 
     def action_unselect_all(self):
         """Unselect all model lines"""
         self.ensure_one()
         self.line_ids.write({"selected": False})
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": self._name,
+            "res_id": self.id,
+            "view_mode": "form",
+            "target": "new",
+        }
 
     def action_confirm(self):
         """Process selected models and create/update records"""
