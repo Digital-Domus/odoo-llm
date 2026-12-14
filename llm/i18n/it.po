@@ -1,0 +1,603 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* llm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e-20261004\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 13:16+0000\n"
+"PO-Revision-Date: 2026-12-14 10:15+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Poedit 3.10\n"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.view_fetch_models_wizard
+msgid ""
+"<i class=\"fa fa-info-circle\"/>\n"
+"                            Select the models you want to import or update. New models will be created, and existing ones will be updated if modified."
+msgstr ""
+"<i class=\"fa fa-info-circle\"/>\n"
+"                            Seleziona i modelli che desideri importare o aggiornare. Saranno creati nuovi modelli, e i modelli esistenti verranno aggiornati se necessario."
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__message_needaction model:ir.model.fields,field_description:llm.field_llm_provider__message_needaction
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__message_needaction
+msgid "Action Needed"
+msgstr "È necessaria una azione"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__active model:ir.model.fields,field_description:llm.field_llm_provider__active
+msgid "Active"
+msgstr "Attivo"
+
+#. module: llm
+#: model_terms:ir.actions.act_window,help:llm.llm_publisher_action
+msgid "Add publishers like OpenAI, Anthropic, Meta, Google, etc."
+msgstr "Aggiungere editori come OpenAI, Anthropic, Meta, Google, ecc."
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_provider__api_base
+msgid "Api Base"
+msgstr "Api Base"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_provider__api_key
+msgid "Api Key"
+msgstr "Chiave API"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_model_view_search
+msgid "Archived"
+msgstr "Archivato"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__message_attachment_count
+#: model:ir.model.fields,field_description:llm.field_llm_provider__message_attachment_count
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__message_attachment_count
+msgid "Attachment Count"
+msgstr "Numero Allegati"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.view_fetch_models_wizard
+msgid "Cancel"
+msgstr "Annulla"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_provider__company_id
+msgid "Company"
+msgstr "Azienda"
+
+#. module: llm
+#: model:ir.ui.menu,name:llm.menu_llm_config
+msgid "Configuration"
+msgstr "Configurazione"
+
+#. module: llm
+#: model_terms:ir.actions.act_window,help:llm.llm_provider_action
+msgid "Configure providers like OpenAI, Anthropic, or Ollama to enable AI features."
+msgstr "Configura i fornitori come OpenAI, Anthropic o Ollama per attivare le funzionalità AI."
+
+#. module: llm
+#: model_terms:ir.actions.act_window,help:llm.llm_provider_action
+msgid "Create your first LLM provider!"
+msgstr "Crea il tuo primo fornitore di LLM!"
+
+#. module: llm
+#: model_terms:ir.actions.act_window,help:llm.llm_publisher_action
+msgid "Create your first LLM publisher!"
+msgstr "Crea il tuo primo pubblicatore di LLM!"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__create_uid model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__create_uid
+#: model:ir.model.fields,field_description:llm.field_llm_model__create_uid model:ir.model.fields,field_description:llm.field_llm_provider__create_uid
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__create_uid
+msgid "Created by"
+msgstr "Creato da"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__create_date
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__create_date model:ir.model.fields,field_description:llm.field_llm_model__create_date
+#: model:ir.model.fields,field_description:llm.field_llm_provider__create_date model:ir.model.fields,field_description:llm.field_llm_publisher__create_date
+msgid "Created on"
+msgstr "Creato il"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__default
+msgid "Default"
+msgstr "Valore predefinito"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_model_view_search
+msgid "Default Models"
+msgstr "Modelli predefiniti"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__description model_terms:ir.ui.view,arch_db:llm.llm_publisher_view_form
+msgid "Description"
+msgstr "Descrizione"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__details model:ir.model.fields,field_description:llm.field_llm_model__details
+msgid "Details"
+msgstr "Dettagli"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__display_name
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__display_name model:ir.model.fields,field_description:llm.field_llm_model__display_name
+#: model:ir.model.fields,field_description:llm.field_llm_provider__display_name model:ir.model.fields,field_description:llm.field_llm_publisher__display_name
+msgid "Display Name"
+msgstr "Nome visualizzato"
+
+#. module: llm
+#: model:ir.model.constraint,message:llm.constraint_llm_fetch_models_line_unique_model_per_wizard
+msgid "Each model can only be listed once per import."
+msgstr "Ogni modello può essere elencato una sola volta per ogni importazione."
+
+#. module: llm
+#: model:ir.model.fields,help:llm.field_mail_mail__is_error model:ir.model.fields,help:llm.field_mail_message__is_error
+msgid "Error messages are shown to users but excluded from LLM context"
+msgstr "I messaggi di errore vengono mostrati agli utenti, ma non fanno parte del contesto del LLM"
+
+#. module: llm
+#: model:ir.model.fields.selection,name:llm.selection__llm_fetch_models_line__status__existing
+msgid "Existing"
+msgstr "Esistente"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__existing_model_id
+msgid "Existing Model"
+msgstr "Modello esistente"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_provider_view_form
+msgid "Fetch Models"
+msgstr "Leggi Modelli"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_model_view_form
+msgid "Fetch This Model Update"
+msgstr "Scarica questo aggiornamento del modello"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_model_view_form
+msgid "Fetch the latest information for this specific model from the provider."
+msgstr "Ottieni le ultime informazioni su questo modello specifico dal fornitore."
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__message_follower_ids model:ir.model.fields,field_description:llm.field_llm_provider__message_follower_ids
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__message_follower_ids
+msgid "Followers"
+msgstr "Seguaci"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__message_partner_ids model:ir.model.fields,field_description:llm.field_llm_provider__message_partner_ids
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguaci (Partner)"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__frontier
+msgid "Frontier"
+msgstr "Avanzata"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_publisher_view_search
+msgid "Frontier AI"
+msgstr "AI Avanzata"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_publisher_view_search
+msgid "Frontier Status"
+msgstr "Stato AI Avanzata"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_model_view_search model_terms:ir.ui.view,arch_db:llm.llm_publisher_view_search
+msgid "Group By"
+msgstr "Raggruppa Per"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__has_message model:ir.model.fields,field_description:llm.field_llm_provider__has_message
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__has_message
+msgid "Has Message"
+msgstr "Ha messaggio"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__id model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__id
+#: model:ir.model.fields,field_description:llm.field_llm_model__id model:ir.model.fields,field_description:llm.field_llm_provider__id
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__id
+msgid "ID"
+msgstr "ID"
+
+#. module: llm
+#: model:ir.model.fields,help:llm.field_llm_model__message_needaction model:ir.model.fields,help:llm.field_llm_provider__message_needaction
+#: model:ir.model.fields,help:llm.field_llm_publisher__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Se è attivato, i nuovi messaggi richiedono la tua attenzione."
+
+#. module: llm
+#: model:ir.model.fields,help:llm.field_llm_model__message_has_error model:ir.model.fields,help:llm.field_llm_provider__message_has_error
+#: model:ir.model.fields,help:llm.field_llm_publisher__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Se attivato, alcuni messaggi presentano un errore di consegna."
+
+#. module: llm
+#: model:ir.model,name:llm.model_llm_fetch_models_wizard
+msgid "Import LLM Models"
+msgstr "Importare modelli LLM"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.view_fetch_models_wizard
+msgid "Import Selected Models"
+msgstr "Importare i modelli selezionati"
+
+#. module: llm
+#: model:ir.model.fields,help:llm.field_llm_publisher__official
+msgid "Indicates if this is an official model publisher"
+msgstr "Indica se si tratta di un produttore di modelli ufficiali"
+
+#. module: llm
+#: model:ir.model.fields,help:llm.field_llm_publisher__frontier
+msgid "Indicates if this publisher is working on frontier AI models"
+msgstr "Indica se questo publisher sta lavorando su modelli di AI avanzati"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_mail_mail__is_error model:ir.model.fields,field_description:llm.field_mail_message__is_error
+msgid "Is Error Message"
+msgstr "Messaggio di errore"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__message_is_follower model:ir.model.fields,field_description:llm.field_llm_provider__message_is_follower
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__message_is_follower
+msgid "Is Follower"
+msgstr "È un Seguace"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_mail_mail__body_json model:ir.model.fields,field_description:llm.field_mail_message__body_json
+msgid "JSON Body"
+msgstr "Corpo JSON"
+
+#. module: llm
+#: model:ir.model.fields,help:llm.field_mail_mail__body_json model:ir.model.fields,help:llm.field_mail_message__body_json
+msgid "JSON data for tool messages and other structured content"
+msgstr "Dati JSON per i messaggi del tool e altri contenuti strutturati"
+
+#. module: llm
+#: model:ir.module.category,name:llm.module_category_llm model:ir.ui.menu,name:llm.menu_llm_root
+msgid "LLM"
+msgstr "LLM"
+
+#. module: llm
+#: model:mail.message.subtype,name:llm.mt_assistant
+msgid "LLM Assistant"
+msgstr "Assistente LLM"
+
+#. module: llm
+#: model:res.groups,name:llm.group_llm_manager
+msgid "LLM Manager"
+msgstr "Gestore LLM"
+
+#. module: llm
+#: model:ir.model,name:llm.model_llm_model
+msgid "LLM Model"
+msgstr "Modello LLM"
+
+#. module: llm
+#: model:ir.model,name:llm.model_llm_fetch_models_line
+msgid "LLM Model Import Line"
+msgstr "Linea di importazione del modello LLM"
+
+#. module: llm
+#: model:ir.actions.act_window,name:llm.llm_model_action
+msgid "LLM Models"
+msgstr "Modelli LLM"
+
+#. module: llm
+#: model:ir.model,name:llm.model_llm_provider
+msgid "LLM Provider"
+msgstr "Fornitore di LLM"
+
+#. module: llm
+#: model:ir.actions.act_window,name:llm.llm_provider_action
+msgid "LLM Providers"
+msgstr "Fornitori di LLM"
+
+#. module: llm
+#: model:ir.model,name:llm.model_llm_publisher
+msgid "LLM Publisher"
+msgstr "Editore LLM"
+
+#. module: llm
+#: model:ir.actions.act_window,name:llm.llm_publisher_action
+msgid "LLM Publishers"
+msgstr "LLM Publishers"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_mail_mail__llm_role model:ir.model.fields,field_description:llm.field_mail_message__llm_role
+msgid "LLM Role"
+msgstr "Ruolo LLM"
+
+#. module: llm
+#: model:mail.message.subtype,name:llm.mt_system
+msgid "LLM System"
+msgstr "Sistema LLM"
+
+#. module: llm
+#: model:mail.message.subtype,name:llm.mt_tool
+msgid "LLM Tool"
+msgstr "Strumento LLM"
+
+#. module: llm
+#: model:mail.message.subtype,name:llm.mt_user
+msgid "LLM User"
+msgstr "Utente LLM"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__write_uid model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__write_uid
+#: model:ir.model.fields,field_description:llm.field_llm_model__write_uid model:ir.model.fields,field_description:llm.field_llm_provider__write_uid
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__write_uid
+msgid "Last Updated by"
+msgstr "Ultima versione aggiornata da"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__write_date model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__write_date
+#: model:ir.model.fields,field_description:llm.field_llm_model__write_date model:ir.model.fields,field_description:llm.field_llm_provider__write_date
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__write_date
+msgid "Last Updated on"
+msgstr "Ultima modifica"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__logo
+msgid "Logo"
+msgstr "Logo"
+
+#. module: llm
+#: model:ir.module.category,description:llm.module_category_llm
+msgid "Manage access to LLM features"
+msgstr "Gestire l’accesso alle funzionalità del LLM"
+
+#. module: llm
+#: model:ir.model,name:llm.model_mail_message
+msgid "Message"
+msgstr "Messaggio"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__message_has_error model:ir.model.fields,field_description:llm.field_llm_provider__message_has_error
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__message_has_error
+msgid "Message Delivery error"
+msgstr "Errore nella consegna del messaggio"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__message_ids model:ir.model.fields,field_description:llm.field_llm_provider__message_ids
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__message_ids
+msgid "Messages"
+msgstr "Messaggi"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__model_count
+msgid "Model Count"
+msgstr "Numero di modelli"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__model_info
+msgid "Model Info"
+msgstr "Informazioni sul modello"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__name model_terms:ir.ui.view,arch_db:llm.llm_model_view_form
+msgid "Model Name"
+msgstr "Nome del modello"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__model_use model:ir.model.fields,field_description:llm.field_llm_model__model_use
+msgid "Model Use"
+msgstr "Uso del modello"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__line_ids model:ir.model.fields,field_description:llm.field_llm_provider__model_ids
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__model_ids model:ir.ui.menu,name:llm.menu_llm_model
+#: model_terms:ir.ui.view,arch_db:llm.llm_provider_view_form model_terms:ir.ui.view,arch_db:llm.llm_publisher_view_form
+msgid "Models"
+msgstr "Modelli"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__model_count
+msgid "Models Found"
+msgstr "Modelli trovati"
+
+#. module: llm
+#: model_terms:ir.actions.act_window,help:llm.llm_model_action
+msgid "Models will be automatically created when you configure a provider."
+msgstr "I modelli verranno creati automaticamente quando si configura un fornitore."
+
+#. module: llm
+#: model:ir.model.fields.selection,name:llm.selection__llm_fetch_models_line__status__modified
+msgid "Modified"
+msgstr "Modificato"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__modified_count
+msgid "Modified Models"
+msgstr "Modelli modificati"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__name model:ir.model.fields,field_description:llm.field_llm_provider__name
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: llm
+#: model:ir.model.fields.selection,name:llm.selection__llm_fetch_models_line__status__new
+msgid "New"
+msgstr "Nuovo"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__new_count
+msgid "New Models"
+msgstr "Nuovi modelli"
+
+#. module: llm
+#: model_terms:ir.actions.act_window,help:llm.llm_model_action
+msgid "No models found!"
+msgstr "Nessun modello trovato!"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__message_needaction_counter
+#: model:ir.model.fields,field_description:llm.field_llm_provider__message_needaction_counter
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Numero di azioni"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__message_has_error_counter
+#: model:ir.model.fields,field_description:llm.field_llm_provider__message_has_error_counter
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__message_has_error_counter
+msgid "Number of errors"
+msgstr "Numero di errori"
+
+#. module: llm
+#: model:ir.model.fields,help:llm.field_llm_model__message_needaction_counter model:ir.model.fields,help:llm.field_llm_provider__message_needaction_counter
+#: model:ir.model.fields,help:llm.field_llm_publisher__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Numero di messaggi che richiedono azione"
+
+#. module: llm
+#: model:ir.model.fields,help:llm.field_llm_model__message_has_error_counter model:ir.model.fields,help:llm.field_llm_provider__message_has_error_counter
+#: model:ir.model.fields,help:llm.field_llm_publisher__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Numero di messaggi con errore di consegna"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__official
+msgid "Official"
+msgstr "Ufficiale"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_publisher_view_search
+msgid "Official Publishers"
+msgstr "Editore ufficiale"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_publisher_view_search
+msgid "Official Status"
+msgstr "Stato ufficiale"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__parameters
+msgid "Parameters"
+msgstr "Parametri"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__provider_id model:ir.model.fields,field_description:llm.field_llm_model__provider_id
+#: model_terms:ir.ui.view,arch_db:llm.llm_model_view_search
+msgid "Provider"
+msgstr "Fornitore"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_provider_view_form
+msgid "Provider Name"
+msgstr "Nome fornitore"
+
+#. module: llm
+#: model:ir.ui.menu,name:llm.menu_llm_provider
+msgid "Providers"
+msgstr "Fornitori"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__publisher_id
+msgid "Publisher"
+msgstr "Editore"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_publisher__meta
+msgid "Publisher Metadata"
+msgstr "Metadati del publisher"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_publisher_view_form
+msgid "Publisher Name"
+msgstr "Nome dell’editore"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_publisher_view_form
+msgid "Publisher description..."
+msgstr "Descrizione dell’editore..."
+
+#. module: llm
+#: model:ir.model.fields,help:llm.field_llm_publisher__logo
+msgid "Publisher logo"
+msgstr "Logo del publisher"
+
+#. module: llm
+#: model:ir.ui.menu,name:llm.menu_llm_publisher
+msgid "Publishers"
+msgstr "Editori"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.view_fetch_models_wizard
+msgid "Select All"
+msgstr "Selezionare tutto"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__selected
+msgid "Selected"
+msgstr "Selezione"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_provider__service
+msgid "Service"
+msgstr "Servizio"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__smart_search
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_wizard__smart_search model:ir.model.fields,field_description:llm.field_llm_model__smart_search
+#: model:ir.model.fields,field_description:llm.field_llm_provider__smart_search model:ir.model.fields,field_description:llm.field_llm_publisher__smart_search
+#: model:ir.model.fields,field_description:llm.field_mail_message__smart_search
+msgid "Smart Search"
+msgstr "Ricerca intelligente"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__status
+msgid "Status"
+msgstr "Stato"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_model__template
+msgid "Template"
+msgstr "Template"
+
+#. module: llm
+#: model:ir.model.fields,help:llm.field_mail_mail__llm_role model:ir.model.fields,help:llm.field_mail_message__llm_role
+msgid "The LLM role for this message (user, assistant, tool, system)"
+msgstr "Il ruolo del LLM per questo messaggio (utente, assistente, strumento, sistema)"
+
+#. module: llm
+#: model:ir.model.fields,help:llm.field_llm_model__publisher_id
+msgid "The organization or entity that published this model"
+msgstr "L’organizzazione o l’entità che ha pubblicato questo modello"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.view_fetch_models_wizard
+msgid "Unselect All"
+msgstr "Eliminare tutti i selezionati"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_model_view_search
+msgid "Usage"
+msgstr "Uso"
+
+#. module: llm
+#: model:ir.model.fields,field_description:llm.field_llm_fetch_models_line__wizard_id
+msgid "Wizard"
+msgstr "Wizard"
+
+#. module: llm
+#: model_terms:ir.ui.view,arch_db:llm.llm_provider_view_form
+msgid "http://localhost:11434"
+msgstr "http://localhost:11434"

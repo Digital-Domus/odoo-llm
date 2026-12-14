@@ -1,0 +1,279 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* llm_thread
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e-20261004\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 14:58+0000\n"
+"PO-Revision-Date: 2026-12-14 09:43+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Poedit 3.10\n"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__message_needaction
+msgid "Action Needed"
+msgstr "È necessaria una azione"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__active
+msgid "Active"
+msgstr "Attivo"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__attachment_ids
+msgid "All Thread Attachments"
+msgstr "Tutti i allegati dei thread"
+
+#. module: llm_thread
+#: model:ir.model.fields,help:llm_thread.field_llm_thread__attachment_ids
+msgid "All attachments from all messages in this thread"
+msgstr "Tutti i file allegati da tutti i messaggi in questa discussione"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__message_attachment_count
+msgid "Attachment Count"
+msgstr "Conto di allegati"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__tool_ids
+msgid "Available Tools"
+msgstr "Strumenti disponibili"
+
+#. module: llm_thread
+#: model:ir.actions.client,name:llm_thread.action_llm_chat
+#: model:ir.ui.menu,name:llm_thread.menu_llm_chat
+msgid "Chat"
+msgstr "Chat"
+
+#. module: llm_thread
+#: model:ir.actions.act_window,name:llm_thread.llm_thread_action
+msgid "Chat Threads"
+msgstr "Thread di chat"
+
+#. module: llm_thread
+#: model_terms:ir.ui.view,arch_db:llm_thread.llm_thread_view_form
+msgid "Chat Title"
+msgstr "Titolo chat"
+
+#. module: llm_thread
+#: model_terms:ir.actions.act_window,help:llm_thread.llm_thread_action
+msgid "Create your first chat thread!"
+msgstr "Crea il tuo primo thread di chat!"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__create_uid
+msgid "Created by"
+msgstr "Creato da"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__create_date
+msgid "Created on"
+msgstr "Creato il"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__display_name
+msgid "Display Name"
+msgstr "Nome visualizzato"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__message_follower_ids
+msgid "Followers"
+msgstr "Seguaci"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguaci (Partner)"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__has_message
+msgid "Has Message"
+msgstr "Ha messaggi"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__id
+msgid "ID"
+msgstr "ID"
+
+#. module: llm_thread
+#: model:ir.model.fields,help:llm_thread.field_llm_thread__res_id
+msgid "ID of the related record"
+msgstr "ID del record correlato"
+
+#. module: llm_thread
+#: model:ir.model.fields,help:llm_thread.field_llm_thread__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Se selezionato, i nuovi messaggi richiedono la tua attenzione."
+
+#. module: llm_thread
+#: model:ir.model.fields,help:llm_thread.field_llm_thread__message_has_error
+#: model:ir.model.fields,help:llm_thread.field_llm_thread__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Se selezionato, alcuni messaggi presentano un errore di consegna."
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__message_is_follower
+msgid "Is Follower"
+msgstr "È un Seguace"
+
+#. module: llm_thread
+#: model:ir.model,name:llm_thread.model_llm_thread
+msgid "LLM Chat Thread"
+msgstr "Thread di chat LLM"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__write_uid
+msgid "Last Updated by"
+msgstr "Ultima modifica"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__write_date
+msgid "Last Updated on"
+msgstr "Ultima aggiornata il"
+
+#. module: llm_thread
+#: model:ir.model,name:llm_thread.model_mail_message
+msgid "Message"
+msgstr "Messaggio"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__message_has_error
+msgid "Message Delivery error"
+msgstr "Thread Allegati"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__message_ids
+msgid "Messages"
+msgstr "Messaggi"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__model_id
+msgid "Model"
+msgstr "Modello"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Numero di azioni"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__message_has_error_counter
+msgid "Number of errors"
+msgstr "Numero di errori"
+
+#. module: llm_thread
+#: model:ir.model.fields,help:llm_thread.field_llm_thread__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Numero di messaggi che richiedono azione"
+
+#. module: llm_thread
+#: model:ir.model.fields,help:llm_thread.field_llm_thread__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Numero di messaggi con errore di consegna"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__provider_id
+msgid "Provider"
+msgstr "Fornitore"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__rating_ids
+msgid "Ratings"
+msgstr "Valutazioni"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__res_id
+msgid "Related Document ID"
+msgstr "ID del documento correlato"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__model
+msgid "Related Document Model"
+msgstr "Modello documento correlato"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Errore nella consegna SMS"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__smart_search
+#: model:ir.model.fields,field_description:llm_thread.field_mail_message__smart_search
+#: model:ir.model.fields,field_description:llm_thread.field_res_users__smart_search
+msgid "Smart Search"
+msgstr "Ricerca intelligente"
+
+#. module: llm_thread
+#: model_terms:ir.actions.act_window,help:llm_thread.llm_thread_action
+msgid "Start a conversation with any of your configured LLM providers."
+msgstr ""
+"Inizia una conversazione con qualsiasi dei tuoi fornitori di LLM "
+"configurati."
+
+#. module: llm_thread
+#: model:ir.model.fields,help:llm_thread.field_llm_thread__model
+msgid "Technical name of the related model"
+msgstr "Nome tecnico del modello relativo"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__attachment_count
+msgid "Thread Attachments"
+msgstr "Aggiunta di thread"
+
+#. module: llm_thread
+#: model:ir.ui.menu,name:llm_thread.menu_llm_thread
+msgid "Threads"
+msgstr "Thread"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__name
+msgid "Title"
+msgstr "Titolo"
+
+#. module: llm_thread
+#: model:ir.model.fields,help:llm_thread.field_llm_thread__tool_ids
+msgid "Tools that can be used by the LLM in this thread"
+msgstr "Strumenti che possono essere utilizzati dal LLM in questa discussione"
+
+#. module: llm_thread
+#: model:ir.model.fields,help:llm_thread.field_llm_thread__attachment_count
+msgid "Total number of attachments in this thread"
+msgstr "Numero totale di allegati in questa discussione"
+
+#. module: llm_thread
+#: model:ir.model,name:llm_thread.model_res_users
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__user_id
+msgid "User"
+msgstr "Utente"
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_mail_mail__user_vote
+#: model:ir.model.fields,field_description:llm_thread.field_mail_message__user_vote
+msgid "User Vote"
+msgstr "Voto utente"
+
+#. module: llm_thread
+#: model:ir.model.fields,help:llm_thread.field_mail_mail__user_vote
+#: model:ir.model.fields,help:llm_thread.field_mail_message__user_vote
+msgid "Vote status given by the user. 0: No vote, 1: Upvoted, -1: Downvoted."
+msgstr ""
+"Stato del voto fornito dall’utente: 0 = nessun voto, 1 = voto positivo, -1 "
+"= voto negativo."
+
+#. module: llm_thread
+#: model:ir.model.fields,field_description:llm_thread.field_llm_thread__website_message_ids
+msgid "Website Messages"
+msgstr "Messaggi sul sito web"
+
+#. module: llm_thread
+#: model:ir.model.fields,help:llm_thread.field_llm_thread__website_message_ids
+msgid "Website communication history"
+msgstr "Storia delle comunicazioni sul sito web"

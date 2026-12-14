@@ -1,0 +1,1618 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* llm_assistant
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e-20261004\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 14:59+0000\n"
+"PO-Revision-Date: 2026-12-13 19:27+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Poedit 3.10\n"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid ""
+"<i class=\"fa fa-info-circle\"/>\n"
+"                                    The template is read-only here. Click the button above to edit it in the prompt record."
+msgstr ""
+"<i class=\"fa fa-info-circle\"/>\n"
+" Questo template è di sola lettura. Clicca sul pulsante sopra per modificarlo nel record del prompt."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "<span class=\"o_stat_text\">Template</span>"
+msgstr "<span class=\"o_stat_text\">Modello</span>"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid ""
+"<span class=\"o_stat_text\">Test</span>\n"
+"                                <span class=\"o_stat_text\">Prompt</span>"
+msgstr ""
+"<span class=\"o_stat_text\">Test</span>\n"
+"                                <span class=\"o_stat_text\">Prompt</span>"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<span>Test Prompt: </span>"
+msgstr "<span>Prompt di test: </span>"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "<strong>Arguments Schema Format:</strong>"
+msgstr "<strong>Formato degli argomenti dello schema:</strong>"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>Auto-population:</strong> Common fields are automatically added as \"record_fieldname\" when you select a record"
+msgstr "<strong>Auto-popolazione:</strong> I campi comuni vengono aggiunti automaticamente come “record_fieldname” quando si seleziona un record"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid ""
+"<strong>Default Values:</strong> Define default values for prompt variables in JSON format.\n"
+"                                    These will be used as inputs to the prompt template."
+msgstr ""
+"<strong>Valori predefiniti:</strong> Definire i valori predefiniti per le variabili di prompt in formato JSON.  \n"
+"Questi verranno utilizzati come input per il modello di prompt."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid ""
+"<strong>Dynamic Defaults:</strong> When enabled, you can use template syntax like\n"
+"                                    <code>{{ user.name }}</code> or <code>{{ related_record.get_field('name') }}</code> in your default values."
+msgstr ""
+"<strong>Default dinamici:</strong> Quando è abilitato, è possibile utilizzare la sintassi del template come\n"
+" <code>{{ user.name }}</code> o <code>{{ related_record.get_field('name') }}</code> nei valori predefiniti."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>Evaluation Error:</strong>"
+msgstr "<strong>Errore di valutazione:</strong>"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>Generated Messages:</strong> These are the final messages that would be sent to the LLM, including system messages and all processed content."
+msgstr "<strong>Messaggi generati:</strong> Questi sono i messaggi finali che verranno inviati al LLM, inclusi i messaggi di sistema e tutto il contenuto elaborato."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid ""
+"<strong>JSON Format:\n"
+"                                        </strong>\n"
+"                                        Structured messages in JSON format."
+msgstr ""
+"<strong>Formato JSON:\n"
+" </strong>\n"
+" Messaggi strutturati in formato JSON."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>JSON:</strong> Raw message format as used by the LLM API"
+msgstr "<strong>JSON:</strong> Formato del messaggio grezzo utilizzato dall’API del LLM"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>Manual Evaluation:</strong> Click \"Evaluate Prompt\" to re-run evaluation with modified context"
+msgstr "<strong>Valutazione manuale:</strong> Cliccare su “Esegui Prompt” per ripetere la valutazione con il contesto modificato"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>Pro Tip:</strong> The context includes related_model_name, related_model_id, and related_res_id for debugging."
+msgstr "<strong>Consiglio pratico:</strong> Il contesto include related_model_name, related_model_id e related_res_id per la debuggabilità."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>Related Record Access:</strong> Use {{ related_record.get_field('field_name') }} in templates for direct field access"
+msgstr "<strong>Accesso al record correlato:</strong> Utilizzare {{ related_record.get_field('field_name') }} nei template per accedere direttamente ai campi"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>Related Record:</strong> Select any record above - context will auto-populate and prompt will auto-evaluate"
+msgstr "<strong>Record correlato:</strong> Selezionare qualsiasi record sopra – il contesto verrà popolato automaticamente e il prompt verrà valutato automaticamente"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>Rendered Template:</strong> This shows your template after all {{argument}} placeholders have been replaced with actual values."
+msgstr "<strong>Modello generato:</strong> Questo mostra il tuo modello dopo che tutti i placeholder {{argument}} sono stati sostituiti con valori reali."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid ""
+"<strong>Reset Defaults:</strong> Click \"Reset Defaults\" to automatically populate this field\n"
+"                                    with default values from the selected prompt template's argument schema."
+msgstr ""
+"<strong>Resetta i valori di default:</strong> Clicca su “Resetta i valori di default” per popolare automaticamente questo campo con i valori di default dello schema di argomenti "
+"del modello di prompt selezionato."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid ""
+"<strong>Template Management:</strong>\n"
+"                                    The template is managed through the associated prompt record.\n"
+"                                    Format:"
+msgstr ""
+"<strong>Gestione template:</strong>\n"
+" Il template viene gestito attraverso il record di prompt associato.\n"
+" Formato:"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>Test Context:</strong> Provide arguments in JSON format that match your prompt's schema"
+msgstr "<strong>Contesto di test:</strong> Fornire argomenti in formato JSON che corrispondano allo schema del prompt"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid ""
+"<strong>Text Format:\n"
+"                                        </strong>\n"
+"                                        Simple text with {{argument_name}} placeholders."
+msgstr ""
+"<strong>Formato di testo:\n"
+" </strong>\n"
+"> Testo semplice con i segnaposto {{argument_name}}."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>Text:</strong> Plain text representation for easy reading"
+msgstr "<strong>Testo:</strong> rappresentazione in testo semplice per una lettura più facile"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid ""
+"<strong>Warning:\n"
+"                                </strong>\n"
+"                                The following arguments are used in the template but not defined in the schema:"
+msgstr ""
+"<strong>Avviso:\n"
+"                                </strong>\n"
+">Il seguente argomento viene utilizzato nel modello, ma non è definito nello schema:"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid ""
+"<strong>YAML Format:\n"
+"                                        </strong>\n"
+"                                        Structured messages in YAML format."
+msgstr ""
+"<strong>Formato YAML:\n"
+" </strong>\n"
+" Messaggi strutturati in formato YAML."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "<strong>YAML:</strong> Human-readable structured format"
+msgstr "<strong>YAML:</strong> Formato strutturato leggibile per esseri umani"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "<strong>default</strong>: Default value if not provided"
+msgstr "<strong>default</strong>: Valore predefinito se non fornito"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "<strong>description</strong>: Human-readable description"
+msgstr "<strong>descrizione</strong>: Descrizione leggibile per gli esseri umani"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "<strong>examples</strong>: Array of example values"
+msgstr "<strong>esempi</strong>: Array di valori di esempio"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "<strong>required</strong>: Whether the argument is required (boolean)"
+msgstr "<strong>required</strong>: Se l’argomento è obbligatorio (valore booleano)"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "<strong>type</strong>: string, number, boolean, etc."
+msgstr "<strong>type</strong>: string, numero, booleano, ecc."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Access Level"
+msgstr "Livello di accesso"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__message_needaction
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__message_needaction
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__message_needaction
+msgid "Action Needed"
+msgstr "È necessaria una azione"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__active model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__active
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__active model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__active
+msgid "Active"
+msgstr "Attivo"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__activity_ids
+msgid "Activities"
+msgstr "Attività"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decorazione Eccezione Attività"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__activity_state
+msgid "Activity State"
+msgstr "Stato dell’attività"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icona tipo attività"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__attachment_ids
+msgid "All Thread Attachments"
+msgstr "Tutti i file allegati dei thread"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__attachment_ids
+msgid "All attachments from all messages in this thread"
+msgstr "Tutti i file allegati di tutti i messaggi in questa discussione"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__allowed_group_ids
+msgid "Allowed Groups"
+msgstr "Gruppi consentiti"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_category_view_search model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_search
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Archived"
+msgstr "Archivato"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__argument_count
+msgid "Argument Count"
+msgstr "Numero di argomenti"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "Arguments"
+msgstr "Argomenti"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__arguments_json model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__arguments_schema
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Arguments Schema"
+msgstr "Schema Argomenti"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt_test__arguments_schema
+msgid "Arguments schema from the prompt"
+msgstr "Schema argomenti forniti nel prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__undefined_arguments
+msgid "Arguments used in templates but not defined in schema"
+msgstr "Argomenti utilizzati nei template, ma non definiti nello schema"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread__assistant_id model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__assistant_id
+#: model:llm.prompt.tag,name:llm_assistant.tag_assistant model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_thread_search_inherit_assistant
+msgid "Assistant"
+msgstr "Assistente"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Assistant Name"
+msgstr "Nome dell’assistente"
+
+#. module: llm_assistant
+#: model:ir.model.constraint,message:llm_assistant.constraint_llm_assistant_unique_code
+msgid "Assistant code must be unique."
+msgstr "Il codice dell' assistente deve essere unico."
+
+#. module: llm_assistant
+#: model:ir.actions.act_window,name:llm_assistant.action_llm_assistant model:ir.ui.menu,name:llm_assistant.menu_llm_assistant
+msgid "Assistants"
+msgstr "Assistenti"
+
+#. module: llm_assistant
+#: model_terms:ir.actions.act_window,help:llm_assistant.action_llm_assistant
+msgid "Assistants can be configured with specific roles, goals, and tools to enhance your AI interactions."
+msgstr "Gli assistenti possono essere configurati con ruoli specifici, obiettivi e strumenti per migliorare le interazioni con l’intelligenza artificiale."
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__message_attachment_count
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__message_attachment_count
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__message_attachment_count
+msgid "Attachment Count"
+msgstr "Conteggio Allegati"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "Auto-detect Arguments"
+msgstr "Auto-detect Argomenti"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__tool_ids
+msgid "Available Tools"
+msgstr "Strumenti disponibili"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__partner_id
+msgid "Avatar"
+msgstr "Avatar"
+
+#. module: llm_assistant
+#: model:llm.prompt.tag,name:llm_assistant.tag_business
+msgid "Business"
+msgstr "Business"
+
+#. module: llm_assistant
+#: model:ir.ui.menu,name:llm_assistant.llm_prompt_category_menu
+msgid "Categories"
+msgstr "Categorie"
+
+#. module: llm_assistant
+#: model_terms:ir.actions.act_window,help:llm_assistant.llm_prompt_category_action
+msgid "Categories help organize and classify your prompt templates."
+msgstr "Le categorie aiutano a organizzare e classificare i tuoi modelli di prompt."
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__category_id model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__category_id
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_search model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Category"
+msgstr "Categoria"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__code
+msgid "Category Code"
+msgstr "Codice Categoria"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__name
+msgid "Category Name"
+msgstr "Nome della categoria"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__category_id
+msgid "Category for organizing prompts"
+msgstr "Categoria per l’organizzazione dei prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__category_id
+msgid "Category inherited from the prompt template"
+msgstr "Categoria ereditata dal modello di prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__child_ids model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_category_view_form
+msgid "Child Categories"
+msgstr "Categorie per bambini"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Choose any record..."
+msgstr "Scegli qualsiasi record..."
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__tag_ids
+msgid "Classify and analyze your prompts"
+msgstr "Classificare e analizzare i tuoi prompt"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Clear Record"
+msgstr "Azzera Record"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Close"
+msgstr "Chiudi"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__code
+msgid "Code"
+msgstr "Codice"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_tag__color
+msgid "Color"
+msgstr "Colore"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__provider_ids
+msgid "Compatible Providers"
+msgstr "Fornitori compatibili"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__publisher_ids
+msgid "Compatible Publishers"
+msgstr "Editori compatibili"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__complete_name
+msgid "Complete Name"
+msgstr "Nome completo"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Configuration"
+msgstr "Configurazione"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt_test__test_context
+msgid "Context arguments to test the prompt with"
+msgstr "Argomenti di contesto per testare il prompt"
+
+#. module: llm_assistant
+#: model_terms:ir.actions.act_window,help:llm_assistant.llm_prompt_category_action
+msgid "Create a new prompt category"
+msgstr "Creare una nuova categoria di prompt"
+
+#. module: llm_assistant
+#: model_terms:ir.actions.act_window,help:llm_assistant.llm_prompt_tag_action
+msgid "Create a new prompt tag"
+msgstr "Creare una nuova etichetta di prompt"
+
+#. module: llm_assistant
+#: model_terms:ir.actions.act_window,help:llm_assistant.action_llm_assistant
+msgid "Create your first AI Assistant!"
+msgstr "Crea il tuo primo assistente AI!"
+
+#. module: llm_assistant
+#: model_terms:ir.actions.act_window,help:llm_assistant.llm_prompt_action
+msgid "Create your first prompt template"
+msgstr "Crea il tuo primo modello di prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__create_uid model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__create_uid
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__create_uid model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_tag__create_uid
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__create_uid model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__create_uid
+msgid "Created by"
+msgstr "Creato da"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__create_date model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__create_date
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__create_date model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_tag__create_date
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__create_date model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__create_date
+msgid "Created on"
+msgstr "Creato il"
+
+#. module: llm_assistant
+#: model:llm.prompt.tag,name:llm_assistant.tag_creative
+msgid "Creative"
+msgstr "Creativo"
+
+#. module: llm_assistant
+#: model:llm.prompt.tag,name:llm_assistant.tag_data
+msgid "Data"
+msgstr "Dati"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Debug Info"
+msgstr "Informazioni di debug"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Default"
+msgstr "Default"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__default_values
+msgid "Default Values"
+msgstr "Valori predefiniti"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "Define arguments as a JSON object where each key is the argument name and the value is its schema."
+msgstr "Definire gli argomenti come un oggetto JSON, dove ogni chiave rappresenta il nome dell’argomento e il valore è lo schema corrispondente."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "Describe the purpose and usage of this prompt..."
+msgstr "Descrivi lo scopo e l’uso di questo prompt..."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_category_view_form
+msgid "Describe the purpose of this category..."
+msgstr "Descrivi lo scopo di questa categoria..."
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__description model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__description
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_category_view_form
+msgid "Description"
+msgstr "Descrizione"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Display Format:"
+msgstr "Formato di visualizzazione:"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__display_name model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__display_name
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__display_name
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_tag__display_name model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__display_name
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__display_name
+msgid "Display Name"
+msgstr "Nome di visualizzazione"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "Each argument schema can include:"
+msgstr "Ogni schema di argomento può includere:"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Edit Template in Prompt"
+msgstr "Modifica il modello nel prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__has_dynamic_defaults model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Enable if your default values contain template expressions that should be evaluated"
+msgstr "Abilitare se i valori predefiniti contengono espressioni di template che devono essere eseguite."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "Enter your prompt template here..."
+msgstr "Inserisci qui il modello del tuo prompt..."
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__error_message
+msgid "Error Message"
+msgstr "Messaggio di errore"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt_test__error_message
+msgid "Error message if evaluation failed"
+msgstr "Messaggio di errore se la valutazione ha fallito"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Evaluate Prompt"
+msgstr "Esegui"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Evaluation Status"
+msgstr "Stato della valutazione"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__message_follower_ids
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__message_follower_ids
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__message_follower_ids
+msgid "Followers"
+msgstr "Seguaci"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__message_partner_ids
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__message_partner_ids
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguaci (Partner)"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icona Font Awesome, ad esempio fa-tasks"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__format model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_search
+msgid "Format"
+msgstr "Formato"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__template_format
+msgid "Format of the template (text, yaml, json)"
+msgstr "Formato del template (testo, yaml, json)"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__format
+msgid "Format of the template content after rendering"
+msgstr "Formato del contenuto del modello dopo la renderizzazione"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Generated Messages"
+msgstr "Messaggi generati"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__messages_json
+msgid "Generated Messages (JSON)"
+msgstr "Messaggi generati (JSON)"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__messages_text
+msgid "Generated Messages (Text)"
+msgstr "Messaggi generati (testo)"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__messages_yaml
+msgid "Generated Messages (YAML)"
+msgstr "Messaggi generati (YAML)"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt_test__messages_json
+msgid "Generated messages in JSON format"
+msgstr "Messaggi generati in formato JSON"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt_test__messages_yaml
+msgid "Generated messages in YAML format"
+msgstr "Messaggi generati in formato YAML"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt_test__messages_text
+msgid "Generated messages in readable text format"
+msgstr "Messaggi generati in formato testo leggibile"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_category_view_search model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_search
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Group By"
+msgstr "Raggruppa Per"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__allowed_group_ids
+msgid "Groups that can access this assistant. If empty and not public, only internal users can access it."
+msgstr "Gruppi che possono accedere a questo assistente. Se è vuoto e non pubblico, solo gli utenti interni possono accedervi."
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__has_dynamic_defaults
+msgid "Has Dynamic Defaults"
+msgstr "Ha impostazioni predefinite dinamiche"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__has_error
+msgid "Has Error"
+msgstr "Ha errore"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__has_message model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__has_message
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__has_message
+msgid "Has Message"
+msgstr "Ha messaggio"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "Hello {{user_name}}, please analyze the following data: {{data_input}}"
+msgstr "Ciao {{user_name}}, per favore analizza i seguenti dati: {{data_input}}"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__description
+msgid "Human-readable description of the prompt"
+msgstr "Descrizione comprensibile per gli esseri umani del prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__id model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__id
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__id model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_tag__id
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__id model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__id
+msgid "ID"
+msgstr "ID"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__res_id
+msgid "ID of the related record"
+msgstr "ID del record correlato"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__activity_exception_icon
+msgid "Icon"
+msgstr "Icone"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icona che indica un’attività eccezionale."
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__message_needaction model:ir.model.fields,help:llm_assistant.field_llm_prompt__message_needaction
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Se è verificato, i nuovi messaggi richiedono la tua attenzione."
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__message_has_error model:ir.model.fields,help:llm_assistant.field_llm_assistant__message_has_sms_error
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__message_has_error model:ir.model.fields,help:llm_assistant.field_llm_prompt__message_has_sms_error
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__message_has_error model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Se verificato, alcuni messaggi presentano un errore di consegna."
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__is_public
+msgid "If checked, this assistant will be available to all users"
+msgstr "Se verificato, questo assistente sarà disponibile per tutti gli utenti"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__is_default
+msgid "If enabled, this assistant will be used as the default for its model/category"
+msgstr "Se abilitato, questo assistente sarà utilizzato come default per il suo modello/categoria"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Input Configuration"
+msgstr "Configurazione Input"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__input_schema_json
+msgid "Input Schema JSON"
+msgstr "Schema di input JSON"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__is_default
+msgid "Is Default"
+msgstr "È predefinito"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__message_is_follower
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__message_is_follower
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__message_is_follower
+msgid "Is Follower"
+msgstr "È un Seguace"
+
+#. module: llm_assistant
+#: model:ir.model.fields.selection,name:llm_assistant.selection__llm_prompt__format__json
+#: model:ir.model.fields.selection,name:llm_assistant.selection__llm_prompt_test__result_format__json
+msgid "JSON"
+msgstr "JSON"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_search
+msgid "JSON Format"
+msgstr "Formato JSON"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "JSON Templates"
+msgstr "Modelli JSON"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__arguments_json
+msgid "JSON object defining all arguments used in this prompt"
+msgstr "Oggetto JSON che definisce tutti gli argomenti utilizzati in questo prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__default_values
+msgid "JSON object with default values for prompt variables. Can include template expressions that will be evaluated."
+msgstr "Oggetto JSON con valori predefiniti per le variabili del prompt. Può includere espressioni di template che verranno valutate."
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__input_schema_json
+msgid "JSON schema for input fields"
+msgstr "Schema JSON per i campi di input"
+
+#. module: llm_assistant
+#: model:ir.model,name:llm_assistant.model_llm_assistant
+msgid "LLM Assistant"
+msgstr "Assistente LLM"
+
+#. module: llm_assistant
+#: model:ir.model,name:llm_assistant.model_llm_assistant_action_mixin
+msgid "LLM Assistant Action Mixin"
+msgstr "Assistente LLM – Azione Mixin"
+
+#. module: llm_assistant
+#: model:ir.model,name:llm_assistant.model_llm_thread
+msgid "LLM Chat Thread"
+msgstr "Thread di chat LLM"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "LLM Prompt"
+msgstr "Prompt per LLM"
+
+#. module: llm_assistant
+#: model:ir.model,name:llm_assistant.model_llm_prompt_category
+msgid "LLM Prompt Category"
+msgstr "Categoria del prompt per LLM"
+
+#. module: llm_assistant
+#: model:ir.model,name:llm_assistant.model_llm_prompt_tag
+msgid "LLM Prompt Tag"
+msgstr "Etichetta Prompt LLM"
+
+#. module: llm_assistant
+#: model:ir.model,name:llm_assistant.model_llm_prompt
+msgid "LLM Prompt Template"
+msgstr "Modello di prompt per LLM"
+
+#. module: llm_assistant
+#: model:ir.model,name:llm_assistant.model_llm_prompt_test
+msgid "LLM Prompt Test Wizard"
+msgstr "Wizard di test per il prompt del LLM"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__provider_ids
+msgid "LLM providers that can use this prompt"
+msgstr "Fornitori di LLM che possono utilizzare questo prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__publisher_ids
+msgid "LLM publishers whose models work well with this prompt"
+msgstr "Editori di modelli LLM i cui modelli funzionano bene con questo prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__write_uid model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__write_uid
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__write_uid model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_tag__write_uid
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__write_uid model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__write_uid
+msgid "Last Updated by"
+msgstr "Ultima versione aggiornata da"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__write_date model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__write_date
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__write_date model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_tag__write_date
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__write_date model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__write_date
+msgid "Last Updated on"
+msgstr "Ultima aggiornata il"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__last_used model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_search
+msgid "Last Used"
+msgstr "Ultima volta utilizzata"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__tool_calls_max
+msgid "Max Tool Calls"
+msgstr "Max Tool Chiama"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__tool_calls_max model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Maximum number of consecutive tool calls allowed before breaking the loop to prevent infinite tool calling"
+msgstr "Numero massimo di chiamate consecutive del strumento consentite prima di interrompere il ciclo, per evitare chiamate infinite del strumento"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__message_has_error
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__message_has_error
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__message_has_error
+msgid "Message Delivery error"
+msgstr "Errore nella consegna del messaggio"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__message_ids model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__message_ids
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__message_ids
+msgid "Messages"
+msgstr "Messaggi"
+
+#. module: llm_assistant
+#: model:ir.model,name:llm_assistant.model_llm_thread_mock
+msgid "Mock LLM Thread for Testing"
+msgstr "Mock LLM Thread per test"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__model_id model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__model_id
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Model"
+msgstr "Modello"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__res_model
+msgid "Model that this assistant is associated with (e.g., fleek.character)"
+msgstr "Modello con cui è associato questo assistente (ad esempio, fleek.character)"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "La scadenza delle attività"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Prossimo evento del calendario di attività"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Data di scadenza per l’attività successiva"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__activity_summary
+msgid "Next Activity Summary"
+msgstr "Riepilogo attività successiva"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo di attività successiva"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__message_needaction_counter
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__message_needaction_counter
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Numero di azioni"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__message_has_error_counter
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__message_has_error_counter
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__message_has_error_counter
+msgid "Number of errors"
+msgstr "Numero di errori"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__message_needaction_counter model:ir.model.fields,help:llm_assistant.field_llm_prompt__message_needaction_counter
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Numero di messaggi che richiedono azione"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__message_has_error_counter model:ir.model.fields,help:llm_assistant.field_llm_prompt__message_has_error_counter
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Numero di messaggi con errore di consegna"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__thread_count
+msgid "Number of threads using this assistant"
+msgstr "Numero di thread che utilizzano questo assistente"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__usage_count
+msgid "Number of times this prompt has been used"
+msgstr "Numero di volte in cui questo prompt è stato utilizzato"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Open"
+msgstr "Aprire"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__partner_id
+msgid "Optional partner to use as author for AI messages. If set, the partner's name and avatar will be used in chat."
+msgstr "Partner opzionale che può fungere da autore per i messaggi dell’AI. Se impostato, il nome e l’avatar del partner verranno utilizzati durante la chat."
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__original_template model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Original Template"
+msgstr "Modello originale"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt_test__original_template
+msgid "Original template content from the prompt"
+msgstr "Contenuto del modello originale fornito nel prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__parent_id model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_category_view_search
+msgid "Parent Category"
+msgstr "Categoria madre"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__parent_path
+msgid "Parent Path"
+msgstr "Percorso genitore"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__tool_ids
+msgid "Preferred Tools"
+msgstr "Strumenti preferiti"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Preview"
+msgstr "Anteprima"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__system_prompt_preview
+msgid "Preview of the formatted system prompt based on the prompt template"
+msgstr "Anteprima del prompt del sistema formattato basato sul modello del prompt"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Private"
+msgstr "Privato"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__prompt_id
+msgid "Prompt"
+msgstr "Prompt"
+
+#. module: llm_assistant
+#: model:ir.actions.act_window,name:llm_assistant.llm_prompt_category_action
+msgid "Prompt Categories"
+msgstr "Categorie di prompt"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_category_view_form
+msgid "Prompt Category"
+msgstr "Categoria del prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__prompt_count
+msgid "Prompt Count"
+msgstr "Numero di prompt"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Prompt Evaluation"
+msgstr "Valutazione del prompt"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Prompt Information"
+msgstr "Informazioni sul prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__name
+msgid "Prompt Name"
+msgstr "Nome del prompt"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_tag_view_form
+msgid "Prompt Tag"
+msgstr "Prompt Tag"
+
+#. module: llm_assistant
+#: model:ir.actions.act_window,name:llm_assistant.llm_prompt_tag_action
+msgid "Prompt Tags"
+msgstr "Tag di prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__prompt_id model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Prompt Template"
+msgstr "Modello di prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread__prompt_id model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__prompt_id
+msgid "Prompt for workflow"
+msgstr "Prompt per il flusso di lavoro"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__template
+msgid "Prompt template content in the selected format"
+msgstr "Contenuto del modello di prompt nel formato selezionato"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__prompt_id
+msgid "Prompt template to use for generating system prompts"
+msgstr "Modello di prompt da utilizzare per generare i prompt del sistema"
+
+#. module: llm_assistant
+#: model_terms:ir.actions.act_window,help:llm_assistant.llm_prompt_action
+msgid "Prompt templates help you create reusable messages for LLM interactions with support for text, YAML, and JSON formats."
+msgstr "I modelli di prompt ti aiutano a creare messaggi riutilizzabili per le interazioni con i LLM, supportando formati di testo, YAML e JSON."
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread__prompt_id model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__prompt_id
+msgid "Prompt to use for workflow"
+msgstr "Prompt da utilizzare per il flusso di lavoro"
+
+#. module: llm_assistant
+#: model:ir.actions.act_window,name:llm_assistant.llm_prompt_action model:ir.ui.menu,name:llm_assistant.llm_prompt_menu
+msgid "Prompts"
+msgstr "Prompt"
+
+#. module: llm_assistant
+#: model:ir.ui.menu,name:llm_assistant.llm_prompt_configuration_menu
+msgid "Prompts Configuration"
+msgstr "Configurazione prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__provider_id model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__provider_id
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Provider"
+msgstr "Fornitore"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "Providers"
+msgstr "Fornitori"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__is_public model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Public"
+msgstr "Pubblico"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__rating_ids model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__rating_ids
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__rating_ids
+msgid "Ratings"
+msgstr "Valutazioni"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid ""
+"Referenced in templates using <strong>{{argument_name}}\n"
+"                                </strong> placeholders."
+msgstr "Riferito nei template utilizzando i placeholder <strong>{{argument_name}}</strong>."
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__res_id
+msgid "Related Document ID"
+msgstr "ID del documento correlato"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__model
+msgid "Related Document Model"
+msgstr "Modello documento correlato"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__res_model
+msgid "Related Model"
+msgstr "Modello correlato"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__related_record_ref
+msgid "Related Record"
+msgstr "Record correlato"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Related Record Info"
+msgstr "Informazioni sul record correlate"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Related Threads"
+msgstr "Thread correlati"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__rendered_template model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Rendered Template"
+msgstr "Template generato"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Reset Context"
+msgstr "Ripristinare il contesto"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Reset Defaults"
+msgstr "Azzera Default"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Reset default values from the prompt template's argument schema defaults"
+msgstr "Riepilire i valori di default dal schema di argomenti del modello di prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__activity_user_id
+msgid "Responsible User"
+msgstr "Utente responsabile"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__result_format
+msgid "Result Format"
+msgstr "Formato risultato"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__message_has_sms_error
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__message_has_sms_error
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Errore nella consegna SMS"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Search Assistants"
+msgstr "Assistenti di ricerca"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_category_view_search
+msgid "Search Categories"
+msgstr "Categorie di ricerca"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_tag_view_search
+msgid "Search Prompt Tags"
+msgstr "Etichette per il prompt di ricerca"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_search
+msgid "Search Prompts"
+msgstr "Pergiuni di ricerca"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Select a record or click 'Evaluate Prompt' to see the generated messages in JSON format..."
+msgstr "Seleziona un record o clicca su “Esegui Prompt” per vedere i messaggi generati in formato JSON..."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Select a record or click 'Evaluate Prompt' to see the generated messages in YAML format..."
+msgstr "Seleziona un record o clicca su “Esegui Prompt” per vedere i messaggi generati in formato YAML..."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Select a record or click 'Evaluate Prompt' to see the generated messages in readable text format..."
+msgstr "Seleziona un record o clicca su “Esegui Prompt” per vedere i messaggi generati in formato testo leggibile..."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Select a record or click 'Evaluate Prompt' to see the rendered template..."
+msgstr "Seleziona un record o clicca su “Esegui Prompt” per vedere il modello visualizzato..."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Select any record to test get_related_record() functions. Context will auto-populate and prompt will auto-evaluate."
+msgstr "Seleziona qualsiasi record per testare le funzioni get_related_record(). Il contesto verrà popolato automaticamente e il prompt verrà valutato automaticamente."
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt_test__related_record_ref
+msgid "Select any record to use as context for testing related_record.get_field() functions"
+msgstr "Seleziona qualsiasi record per utilizzarlo come contesto per testare le funzioni related_record.get_field()"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid ""
+"Select the tools this assistant may need. These tools will be auto selected when you assign this assistant on LLM Chat Thread.\n"
+"                                <br/>\n"
+"                                <strong>Max Tool Calls:</strong> Prevents infinite loops by limiting consecutive tool executions (default: 5)."
+msgstr ""
+"Seleziona gli strumenti di cui questo assistente potrebbe aver bisogno. Questi strumenti verranno automaticamente selezionati quando si assegna questo assistente al thread di chat "
+"basato su LLM.\n"
+"                                <br/>\n"
+"                                <strong>Massimo numero di chiamate agli strumenti:</strong> Previene cicli infiniti limitando le esecuzioni consecutive degli strumenti (default: 5)."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Select tools for this assistant..."
+msgstr "Seleziona gli strumenti per questo assistente..."
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Selected Record"
+msgstr "Record selezionato"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__sequence
+msgid "Sequence"
+msgstr "Sequenza"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__smart_search
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant_action_mixin__smart_search
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__smart_search model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_category__smart_search
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_tag__smart_search model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__smart_search
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread__smart_search model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__smart_search
+msgid "Smart Search"
+msgstr "Cerca intelligente"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Stato basato sulle attività  \n"
+"In ritardo: La data di scadenza è già trascorsa  \n"
+"Oggi: La data dell’attività è oggi  \n"
+"Pianificato: Attività future."
+
+#. module: llm_assistant
+#: model:llm.prompt.tag,name:llm_assistant.tag_system
+msgid "System"
+msgstr "Sistema"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__system_prompt_preview
+msgid "System Prompt Preview"
+msgstr "Previsualizzazione del Prompt del sistema"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_tag__name
+msgid "Tag Name"
+msgstr "Nome del tag"
+
+#. module: llm_assistant
+#: model:ir.model.constraint,message:llm_assistant.constraint_llm_prompt_tag_name_uniq
+msgid "Tag name already exists!"
+msgstr "Il nome del tag è già in uso!"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__tag_ids model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__tag_ids
+#: model:ir.ui.menu,name:llm_assistant.llm_prompt_tag_menu
+msgid "Tags"
+msgstr "Tag"
+
+#. module: llm_assistant
+#: model_terms:ir.actions.act_window,help:llm_assistant.llm_prompt_tag_action
+msgid "Tags help classify and filter your prompts."
+msgstr "I tag aiutano a classificare e filtrare i tuoi prompt."
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__tag_ids
+msgid "Tags inherited from the prompt template"
+msgstr "Tagli ereditati dal modello di prompt"
+
+#. module: llm_assistant
+#: model:llm.prompt.tag,name:llm_assistant.tag_technical
+msgid "Technical"
+msgstr "Tecnico"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt_category__code
+msgid "Technical code to identify this category"
+msgstr "Codice tecnico per identificare questa categoria"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__model
+msgid "Technical name of the related model"
+msgstr "Nome tecnico del modello relativo"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__template model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__template
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Template"
+msgstr "Modello"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__template_format model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Template Format"
+msgstr "Formato modello"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "Template Format Guide:"
+msgstr "Guida al formato del modello:"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt_test__rendered_template
+msgid "Template after argument substitution"
+msgstr "Modello dopo sostituzione degli argomenti"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__template
+msgid "Template content from the associated prompt"
+msgstr "Contenuto del modello proveniente dal prompt associato"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Test Context"
+msgstr "Contesto di test"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt_test__test_context
+msgid "Test Context (JSON)"
+msgstr "Contesto di test (JSON)"
+
+#. module: llm_assistant
+#: model:ir.actions.act_window,name:llm_assistant.llm_prompt_test_action model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "Test Prompt"
+msgstr "Prompt di test"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Test Record"
+msgstr "Registro del test"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "Testing Instructions:"
+msgstr "Istruzioni per il test:"
+
+#. module: llm_assistant
+#: model:ir.model.fields.selection,name:llm_assistant.selection__llm_prompt__format__text
+#: model:ir.model.fields.selection,name:llm_assistant.selection__llm_prompt_test__result_format__text
+msgid "Text"
+msgstr "Testo"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_search
+msgid "Text Format"
+msgstr "Formato testo"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "Text Templates"
+msgstr "Modelli di testo"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread__assistant_id model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__assistant_id
+msgid "The assistant used for this thread"
+msgstr "L’assistente utilizzato per questo thread"
+
+#. module: llm_assistant
+#: model:ir.model.constraint,message:llm_assistant.constraint_llm_prompt_name_unique
+msgid "The prompt name must be unique."
+msgstr "Il nome del prompt deve essere unico."
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__attachment_count
+msgid "Thread Attachments"
+msgstr "Aggiunta di thread"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__thread_count
+msgid "Thread Count"
+msgstr "Contatore di thread"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__thread_ids model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Threads"
+msgstr "Thread"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__thread_ids
+msgid "Threads using this assistant"
+msgstr "Thread che utilizzano questo assistente"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__name
+msgid "Title"
+msgstr "Titolo"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "Tools"
+msgstr "Strumenti"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__tool_ids
+msgid "Tools that can be used by the LLM in this thread"
+msgstr "Strumenti che possono essere utilizzati dal LLM in questa discussione"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__tool_ids
+msgid "Tools that this assistant can use"
+msgstr "Strumenti che questa assistente può utilizzare"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__attachment_count
+msgid "Total number of attachments in this thread"
+msgstr "Numero totale di allegati in questa discussione"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo di attività eccezionale registrata."
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__undefined_arguments
+msgid "Undefined Arguments"
+msgstr "Argomenti non definiti"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__code
+msgid "Unique code identifier for the assistant (e.g., roleplay, avatar_generation)"
+msgstr "Identificatore di codice unico per l’assistente (ad esempio: roleplay, avatar_generation)"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__name
+msgid "Unique identifier for the prompt template"
+msgstr "Identificatore unico per il modello di prompt"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__usage_count
+msgid "Usage Count"
+msgstr "Contatore di utilizzi"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__user_id
+msgid "User"
+msgstr "Utente"
+
+#. module: llm_assistant
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_assistant__website_message_ids
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_prompt__website_message_ids
+#: model:ir.model.fields,field_description:llm_assistant.field_llm_thread_mock__website_message_ids
+msgid "Website Messages"
+msgstr "Messaggi sul sito web"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_assistant__website_message_ids model:ir.model.fields,help:llm_assistant.field_llm_prompt__website_message_ids
+#: model:ir.model.fields,help:llm_assistant.field_llm_thread_mock__website_message_ids
+msgid "Website communication history"
+msgstr "Storia della comunicazione sul sito web"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt__last_used
+msgid "When this prompt was last used"
+msgstr "Quando questo prompt è stato utilizzato per l’ultima volta"
+
+#. module: llm_assistant
+#: model:ir.model.fields,help:llm_assistant.field_llm_prompt_test__has_error
+msgid "Whether there was an error during evaluation"
+msgstr "Se c'è stato un errore durante la valutazione"
+
+#. module: llm_assistant
+#: model:ir.model.fields.selection,name:llm_assistant.selection__llm_prompt__format__yaml
+#: model:ir.model.fields.selection,name:llm_assistant.selection__llm_prompt_test__result_format__yaml
+msgid "YAML"
+msgstr "YAML"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_search
+msgid "YAML Format"
+msgstr "Formato YAML"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_search
+msgid "YAML Templates"
+msgstr "Template YAML"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_category_view_form
+msgid "e.g. Data Analysis"
+msgstr "ad esempio. Analisi dei dati"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid "e.g. Data Analysis Prompt"
+msgstr "ad esempio: Prompt di analisi dei dati"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "e.g., fleek.character"
+msgstr "Ad esempio, fleek.character"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.view_llm_assistant_form
+msgid "e.g., roleplay, avatar_generation"
+msgstr "Ad esempio, roleplay, avatar_generation"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid ""
+"messages:\n"
+"                                        - type: system\n"
+"                                        content: |\n"
+"                                        You are a helpful assistant. The user's name is {{user_name}}.\n"
+"                                        - type: user\n"
+"                                        content: |\n"
+"                                        Please analyze: {{data_input}}"
+msgstr ""
+"messaggi:\n"
+" – tipo: system\n"
+" contenuto: |\n"
+" Sei un assistente utile. Il nome dell’utente è {{user_name}}.\n"
+" – tipo: user\n"
+" Contenuto: |\n"
+" Per favore analizza: {{data_input}}"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid ""
+"{\n"
+"                                        \"messages\": [\n"
+"                                        {\n"
+"                                        \"type\": \"system\",\n"
+"                                        \"content\": \"You are a helpful assistant. The user's name is {{user_name}}.\"\n"
+"                                        },\n"
+"                                        {\n"
+"                                        \"type\": \"user\",\n"
+"                                        \"content\": \"Please analyze: {{data_input}}\"\n"
+"                                        }\n"
+"                                        ]\n"
+"                                        }"
+msgstr ""
+"{\n"
+" \"messages\": [\n"
+" {\n"
+" \"type\": \"system\",\n"
+" \"content\": \"Sei un assistente utile. Il nome dell’utente è {{user_name}}.\"\n"
+" },\n"
+" {\n"
+" \"type\": \"user\",\n"
+" \"content\": \"Per favore analizza: {{data_input}}\"\n"
+" }\n"
+" ]\n"
+" }"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_view_form
+msgid ""
+"{   'user_name': {     'type': 'string',     'description': 'Name of the user',     'required': true,     'default': 'User'   },   'data_input': {     'type': 'string',     "
+"'description': 'The data to analyze',     'required': true   } }"
+msgstr ""
+"{   'user_name': {     'type': 'string',     'description': 'Name of the user',     'required': true,     'default': 'User'   },   'data_input': {     'type': 'string',     "
+"'description': 'The data to analyze',     'required': true   } }"
+
+#. module: llm_assistant
+#: model_terms:ir.ui.view,arch_db:llm_assistant.llm_prompt_test_view_form
+msgid "{\\n  \"argument1\": \"value1\",\\n  \"argument2\": \"value2\"\\n}"
+msgstr "{\\n  \"argument1\": \"value1\",\\n  \"argument2\": \"value2\"\\n}"
