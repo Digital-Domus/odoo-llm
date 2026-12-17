@@ -1,6 +1,6 @@
 {
     "name": "LLM Tool",
-    "version": "16.0.3.0.2",
+    "version": "16.0.3.0.3",
     "category": "Technical",
     "summary": "Function calling and tool execution for LLM models to interact with Odoo",
     "description": """

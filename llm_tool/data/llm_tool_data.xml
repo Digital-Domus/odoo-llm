@@ -9,7 +9,7 @@
 
 Retrieve records from any Odoo model with filtering capabilities. This tool allows you to fetch data from the database by specifying the model name, domain filters, fields to retrieve, and a limit on the number of records returned. Domain parameters MUST be strings and must be enclosed in double quotes and properly escaped also when they are arrays
 
-**Domain syntax:** A domain is a list of conditions, each formatted as ["field_name", "operator", "value"].
+**Domain syntax:** A domain is a list of conditions, each formatted as ["field_name", "operator", "value"], with pydantic syntax
 Common operators: `=`, `!=`, `>`, `>=`, `<`, `<=`, `like`, `ilike`, `in`, `not in`, `child_of`.
 Multiple conditions are combined with AND by default; use `|` (OR) or `!` (NOT) as prefix logical operators.
 
